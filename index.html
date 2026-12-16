@@ -112,7 +112,7 @@ $('remove').onclick=async()=>{try{
  const out=document.createElement('canvas');out.width=w;out.height=h;const ox=out.getContext('2d',{willReadFrequently:true});ox.drawImage(work,0,0);
  const blockRows=128,edgeAlpha=Math.max(0,Math.round(255*(1-Math.min(1,soft/60)*.65)));
  for(let y0=0;y0<h;y0+=blockRows){const rows=Math.min(blockRows,h-y0),tile=ox.getImageData(0,y0,w,rows),d=tile.data;
- for(let yy=0;yy<rows;yy++){const sy=Math.min(sh-1,Math.floor((y0+yy)*sh/h));for(let x=0;x<w;x++){const sx=Math.min(sw-1,Math.floor(x*sw/w)),p=sy*sw+sx;if(mask[p]){const k=(yy*w+x)*4;d[k+3]=edgeAlpha;removed++}}}
+ for(let yy=0;yy<rows;yy++){const sy=Math.min(sh-1,Math.floor((y0+yy)*sh/h));for(let x=0;x<w;x++){const sx=Math.min(sw-1,Math.floor(x*sw/w)),p=sy*sw+sx;if(mask[p]){const k=(yy*w+x)*4,px=sx,py=sy,edge=(px>0&&!mask[p-1])||(px<sw-1&&!mask[p+1])||(py>0&&!mask[p-sw])||(py<sh-1&&!mask[p+sw]);d[k+3]=edge?edgeAlpha:0;removed++}}}
  ox.putImageData(tile,0,y0);
  }
  work=out;draw();picking=false;$('pick').textContent='Pilih area background';updateSeedInfo();say('Background berhasil dihapus: '+removed.toLocaleString('id-ID')+' piksel. Resolusi tetap '+w+' × '+h+' px.');
