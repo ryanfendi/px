@@ -71,7 +71,7 @@ const $=id=>document.getElementById(id);
 const view=$('view'),ctx=view.getContext('2d',{willReadFrequently:true});
 let original=null,work=null,sample=null,picking=false,ratio=1,sourceName='gambar';
 function say(t){$('status').textContent=t}
-function updateControls(){const ready=!!work;['pick','autoBg','clearSeeds','remove','resize','download','half','double'].forEach(id=>$(id).disabled=!ready);if(ready){$('width').value=work.width;$('height').value=work.height;ratio=work.width/work.height}}
+function updateControls(){const ready=!!work;['pick','autoBg','resize','download','half','double'].forEach(id=>$(id).disabled=!ready);if(ready){$('width').value=work.width;$('height').value=work.height;ratio=work.width/work.height}if(typeof bgSeeds!=='undefined')updateSeedInfo()}
 function draw(){if(!work)return;view.width=work.width;view.height=work.height;ctx.clearRect(0,0,view.width,view.height);ctx.drawImage(work,0,0);updateControls()}
 function loadFile(file){if(!file||!file.type.startsWith('image/')){say('Pilih file gambar yang valid.');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);original=c;work=c;sourceName=(file.name||'gambar').replace(/\.[^.]+$/,'');sample=null;bgSeeds=[];$('sampleText').textContent='Belum ada titik background dipilih.';draw();say('Gambar dimuat: '+c.width+' × '+c.height+' px.');URL.revokeObjectURL(url)};img.onerror=()=>{say('Gagal membuka gambar.');URL.revokeObjectURL(url)};img.src=url}
 $('file').addEventListener('change',e=>loadFile(e.target.files[0]));
