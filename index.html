@@ -89,9 +89,11 @@
    <progress id="v6DownloadProgress" value="0" max="100" style="width:100%;margin-top:8px"></progress>
    <div class="muted" id="v6DownloadText" aria-live="polite">Belum ada aset tersimpan.</div>
   </div>
-  <div class="field"><label>ONNX Runtime Web — ort.min.js (opsional jika sudah diunduh)</label><input id="v6OrtFile" type="file" accept=".js"></div>
-  <div class="field"><label>WASM — ort-wasm-simd-threaded.wasm</label><input id="v6WasmFile" type="file" accept=".wasm"></div>
-  <button id="v6LoadRuntime" class="primary" style="width:100%">Muat mesin AI</button>
+  <details style="margin:8px 0"><summary class="muted">Pengaturan manual (opsional)</summary>
+   <div class="field"><label>ONNX Runtime Web — ort.min.js</label><input id="v6OrtFile" type="file" accept=".js"></div>
+   <div class="field"><label>WASM — ort-wasm-simd-threaded.wasm</label><input id="v6WasmFile" type="file" accept=".wasm"></div>
+  </details>
+  <button id="v6LoadRuntime" class="primary" style="width:100%">Aktifkan AI otomatis</button>
   <div class="field"><label>Model AI Background Remover — RMBG ONNX</label><input id="v6RmbgFile" type="file" accept=".onnx"></div>
   <div class="field"><label>Model AI Object Remover — LaMa ONNX</label><input id="v6LamaFile" type="file" accept=".onnx"></div>
   <div class="field"><label>Model AI Upscaler — Real-ESRGAN ONNX</label><input id="v6SrFile" type="file" accept=".onnx"></div>
@@ -351,7 +353,7 @@ function v6PaintMask(e){if(!v6AiMaskCanvas)return;let q=v6MaskPoint(e),x=v6AiMas
 $('v6DownloadPack').onclick=async()=>{try{await v6DownloadRuntimePack()}catch(e){v6SetStatus(e.message)}};
 $('v6LoadSaved').onclick=async()=>{try{v6SetStatus('memuat aset AI tersimpan…');await v6LoadSavedAssets();v6SetStatus('Aset AI tersimpan siap digunakan.')}catch(e){v6SetStatus(e.message)}};
 $('v6ClearSaved').onclick=async()=>{if(!confirm('Hapus runtime dan semua model AI yang tersimpan di perangkat ini?'))return;try{await v6AssetClear();v6Sessions={rmbg:null,lama:null,sr:null};v6Ort=null;v6RefreshModelStatus();$('v6DownloadProgress').value=0;$('v6DownloadText').textContent='Semua aset lokal dihapus.';v6SetStatus('Aset AI lokal dihapus.')}catch(e){v6SetStatus(e.message)}};
-$('v6LoadRuntime').onclick=async()=>{try{v6SetStatus('memuat ONNX Runtime lokal…');await v6LoadRuntime();v6SetStatus('mesin ONNX siap. Pilih model.')}catch(e){v6SetStatus(e.message)}};
+$('v6LoadRuntime').onclick=async()=>{try{v6SetStatus('menyiapkan mesin AI…');let a=await v6AssetGet('ortjs'),b=await v6AssetGet('ortwasm');if(!a||!b){$('v6DownloadText').textContent='Mengunduh mesin AI otomatis untuk pertama kali…';await v6DownloadRuntimePack()}await v6LoadRuntime();v6SetStatus('mesin ONNX siap. Sekarang pilih model AI yang ingin digunakan.')}catch(e){v6SetStatus('Gagal menyiapkan mesin AI: '+e.message)}};
 $('v6RmbgFile').onchange=()=>v6LoadModel('v6RmbgFile','rmbg');$('v6LamaFile').onchange=()=>v6LoadModel('v6LamaFile','lama');$('v6SrFile').onchange=()=>v6LoadModel('v6SrFile','sr');
 $('v6RunRmbg').onclick=async()=>{try{let o=v6SelectedImage();if(!v6Sessions.rmbg)throw Error('Muat model RMBG terlebih dahulu.');v6SetStatus('RMBG menganalisis gambar…');let base=await v6LoadImageCanvas(o.data),session=v6Sessions.rmbg,dims=v6Dims(session)||{w:Number($('v6RmbgSize').value),h:Number($('v6RmbgSize').value)},small=v6ResizeCanvas(base,dims.w,dims.h),feed={};feed[session.inputNames[0]]=v6TensorRGB(small,dims.w,dims.h,true);let result=await session.run(feed),t=result[session.outputNames[0]],d=t.dims,oh=d[d.length-2],ow=d[d.length-1],a=t.data,min=Infinity,max=-Infinity;for(let z of a){min=Math.min(min,z);max=Math.max(max,z)}let mask=document.createElement('canvas');mask.width=ow;mask.height=oh;let x=mask.getContext('2d'),id=x.createImageData(ow,oh);for(let i=0;i<ow*oh;i++){let v=(a[i]-min)/(max-min||1);id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=255;id.data[i*4+3]=Math.round(Math.max(0,Math.min(1,v))*255)}x.putImageData(id,0,0);v6AiAlpha=v6ResizeCanvas(mask,base.width,base.height);let out=v6ResizeCanvas(base,base.width,base.height),ox=out.getContext('2d');ox.globalCompositeOperation='destination-in';ox.drawImage(v6AiAlpha,0,0);v6SetLayerCanvas(out,'AI background remover');}catch(e){v6SetStatus('RMBG gagal: '+e.message)}};
 $('v6RefreshPreview').onclick=v6RefreshPreview;
