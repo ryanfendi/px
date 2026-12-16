@@ -83,9 +83,9 @@
   <div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--panel2)">
    <b>Unduh mesin AI sekali saja</b>
    <div class="muted" style="margin:5px 0 8px">Unduh runtime dan simpan di perangkat. Setelah tersimpan, mesin dapat dimuat kembali tanpa internet. Model AI tetap perlu dipilih sekali dan akan disimpan lokal.</div>
-   <button id="v6DownloadPack" class="primary" style="width:100%">Unduh & simpan mesin AI</button>
-   <button id="v6LoadSaved" style="width:100%;margin-top:6px">Muat aset AI tersimpan</button>
-   <button id="v6ClearSaved" style="width:100%;margin-top:6px">Hapus aset AI tersimpan</button>
+   <button id="v6DownloadPack" type="button" class="primary" style="width:100%">Unduh & simpan mesin AI</button>
+   <button id="v6LoadSaved" type="button" style="width:100%;margin-top:6px">Muat aset AI tersimpan</button>
+   <button id="v6ClearSaved" type="button" style="width:100%;margin-top:6px">Hapus aset AI tersimpan</button>
    <progress id="v6DownloadProgress" value="0" max="100" style="width:100%;margin-top:8px"></progress>
    <div class="muted" id="v6DownloadText" aria-live="polite">Belum ada aset tersimpan.</div>
   </div>
@@ -93,15 +93,15 @@
    <div class="field"><label>ONNX Runtime Web — ort.min.js</label><input id="v6OrtFile" type="file" accept=".js"></div>
    <div class="field"><label>WASM — ort-wasm-simd-threaded.wasm</label><input id="v6WasmFile" type="file" accept=".wasm"></div>
   </details>
-  <button id="v6LoadRuntime" class="primary" style="width:100%">Aktifkan AI otomatis</button>
+  <button id="v6LoadRuntime" type="button" class="primary" style="width:100%">Aktifkan AI otomatis</button>
   <div class="field"><label>Model AI Background Remover — RMBG ONNX</label><input id="v6RmbgFile" type="file" accept=".onnx"></div>
   <div class="field"><label>Model AI Object Remover — LaMa ONNX</label><input id="v6LamaFile" type="file" accept=".onnx"></div>
   <div class="field"><label>Model AI Upscaler — Real-ESRGAN ONNX</label><input id="v6SrFile" type="file" accept=".onnx"></div>
-  <div class="status" id="v6ModelStatus">Runtime dan model belum dimuat.</div>
+  <div class="status" id="v6ModelStatus">Runtime dan model belum dimuat.</div>\n  <div class="status" id="v6ActionStatus" role="status" aria-live="polite">AI siap diperiksa. Pilih gambar dan aktifkan mesin AI.</div>
   <div class="divider"></div>
   <h4>AI Background Remover</h4>
   <div class="field"><label>Ukuran input model</label><select id="v6RmbgSize"><option value="1024">1024 px</option><option value="512">512 px (lebih ringan)</option></select></div>
-  <button id="v6RunRmbg" class="primary" style="width:100%">Hapus latar dengan AI</button>
+  <button id="v6RunRmbg" type="button" class="primary" style="width:100%">Hapus latar dengan AI</button>
   <div class="grid2" style="margin-top:7px"><button id="v6BgWhite">Latar putih</button><button id="v6BgGray">Latar abu-abu</button><button id="v6BgBlue">Latar biru</button><button id="v6BgTransparent">Transparan</button></div>
   <div class="divider"></div>
   <h4>AI Object Remover</h4>
@@ -109,11 +109,11 @@
   <div class="field"><label>Pratinjau & mask</label><canvas id="v6AiPreview" width="320" height="240" style="width:100%;max-height:260px;object-fit:contain;background-color:#30303c;background-image:linear-gradient(45deg,#3a3a49 25%,transparent 25%),linear-gradient(-45deg,#3a3a49 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3a3a49 75%),linear-gradient(-45deg,transparent 75%,#3a3a49 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border:1px solid var(--line);border-radius:8px;touch-action:none"></canvas></div>
   <div class="field"><label>Ukuran kuas <span id="v6BrushVal">24 px</span></label><input id="v6Brush" type="range" min="5" max="100" value="24"></div>
   <div class="grid2"><button id="v6RefreshPreview">Muat gambar terpilih</button><button id="v6ClearMask">Bersihkan mask</button></div>
-  <button id="v6RunLama" class="primary" style="width:100%;margin-top:7px">Hapus objek dengan AI LaMa</button>
+  <button id="v6RunLama" type="button" class="primary" style="width:100%;margin-top:7px">Hapus objek dengan AI LaMa</button>
   <div class="divider"></div>
   <h4>AI Upscaler 4×</h4>
   <div class="field"><label>Batas sisi input agar RAM aman</label><select id="v6SrLimit"><option value="256">256 px — ringan</option><option value="384" selected>384 px — seimbang</option><option value="512">512 px — detail</option><option value="768">768 px — perangkat kuat</option></select></div>
-  <button id="v6RunSr" class="primary" style="width:100%">Perbesar gambar dengan AI</button>
+  <button id="v6RunSr" type="button" class="primary" style="width:100%">Perbesar gambar dengan AI</button>
   <div class="divider"></div>
   <h4>AI tambahan berbasis mask</h4>
   <div class="grid2"><button id="v6BlurBg">Blur latar</button><button id="v6Shadow">Bayangan subjek</button></div>
@@ -325,7 +325,9 @@ sourceCanvas=function(mode){
 
 // V6 OFFLINE AI ENGINE — local ONNX Runtime Web + local ONNX model files.
 let v6Ort=null, v6Sessions={rmbg:null,lama:null,sr:null}, v6Mask=null, v6AiBase=null, v6AiAlpha=null, v6AiDrawing=false, v6AiMaskCanvas=null;
-const v6SetStatus=t=>say('AI Studio: '+t);
+const v6SetStatus=t=>{let msg='AI Studio: '+t;try{say(msg)}catch(e){}let el=document.getElementById('v6ActionStatus');if(el)el.textContent=msg;};
+window.addEventListener('error',e=>{let m='JavaScript error: '+(e.message||'tidak diketahui')+' ('+(e.filename||'')+':'+(e.lineno||0)+')';let el=document.getElementById('v6ActionStatus');if(el)el.textContent=m;try{say('AI Studio: '+m)}catch{}});
+window.addEventListener('unhandledrejection',e=>{let m='AI gagal: '+(e.reason?.message||String(e.reason||'Promise ditolak'));let el=document.getElementById('v6ActionStatus');if(el)el.textContent=m;try{say('AI Studio: '+m)}catch{}});
 function v6SelectedImage(){let o=current();if(!o||o.type!=='image')throw Error('Pilih layer gambar terlebih dahulu.');if(o.locked)throw Error('Layer gambar sedang terkunci. Buka kunci layer terlebih dahulu.');return o}
 function v6LoadImageCanvas(data){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);resolve(c)};im.onerror=()=>reject(Error('Gambar layer tidak dapat dibaca.'));im.src=data})}
 function v6SetLayerCanvas(c,label){let o=v6SelectedImage();o.original=o.original||o.data;o.data=c.toDataURL('image/png');o._img=null;snapshot();render();renderLayers();showProps();v6RefreshPreview();v6SetStatus(label+' selesai. Hasil diterapkan pada layer gambar terpilih.')}
@@ -370,6 +372,8 @@ $('v6BlurBg').onclick=()=>v6ComposeBg('blur');$('v6Shadow').onclick=()=>v6Compos
 const v6OldShowProps=showProps;
 showProps=function(){v6OldShowProps();try{let o=current();if(o?.type==='image')v6RefreshPreview()}catch{}};
 v6RefreshModelStatus();
+window.__pixelStudioAIReady=true;
+v6SetStatus('panel AI aktif. Jika tombol gagal, pesan kesalahan akan tampil di sini.');
 
 try{let saved=localStorage.getItem('pixelStudioOfflineDraftV3');if(saved){let d=JSON.parse(saved);if(d.objects&&d.W&&d.H){W=d.W;H=d.H;bg=d.bg||'#ffffff';bgTransparent=!!d.bgTransparent;objects=d.objects;$('autosaveStatus').textContent='Draft terakhir ditemukan di perangkat ini.'}}}catch(e){}
 snapshot();syncDoc();renderLayers();showProps();
