@@ -1,387 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11131b">
-<title>Pixel Studio V6 — All-in-One Offline AI</title>
-<style>
-:root{--bg:#10121a;--panel:#191d29;--panel2:#222838;--line:#343c50;--text:#f4f6fb;--muted:#aab2c4;--accent:#8b7cff;--accent2:#53d6bd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#272e40;color:var(--text);border-radius:9px;padding:9px 12px}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:700}button.active{background:#5146a6;border-color:#8b7cff}input,select,textarea{width:100%;background:#111622;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text);min-width:0}input[type=color]{height:38px;padding:3px}input[type=range]{padding:0;accent-color:var(--accent)}input[type=checkbox]{width:auto}.app{min-height:100vh;display:flex;flex-direction:column}.top{height:auto;min-height:58px;padding:10px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#151925;position:sticky;top:0;z-index:10}.brand{font-weight:850;letter-spacing:.5px;font-size:16px}.brand span{color:var(--accent)}.pill{font-size:10px;color:#80e6ce;border:1px solid #28685d;padding:4px 7px;border-radius:30px}.top .spacer{flex:1}.workspace{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;min-height:calc(100vh - 60px)}aside{background:var(--panel);padding:13px;border-right:1px solid var(--line);overflow:auto}aside.right{border-right:0;border-left:1px solid var(--line)}.stageWrap{display:flex;flex-direction:column;min-width:0;min-height:70vh}.toolbar{display:flex;gap:7px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line);background:#171b27}.stage{flex:1;min-height:440px;display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto;background-color:#0c0f16;background-image:radial-gradient(#2b3140 1px,transparent 1px);background-size:18px 18px}.board{position:relative;background:white;box-shadow:0 12px 45px #0009;max-width:100%;max-height:100%;overflow:hidden;touch-action:none}.board canvas{display:block;width:100%;height:100%;touch-action:none}.section{margin-bottom:18px}.section h3{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#aeb7ca;margin:2px 0 10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:9px}.field label{font-size:11px;color:var(--muted)}.muted{color:var(--muted);font-size:12px;line-height:1.5}.small{font-size:11px;color:var(--muted)}.toolbtn{width:100%;text-align:left;margin-bottom:6px;display:flex;align-items:center;gap:9px}.toolbtn b{font-size:17px;width:23px;text-align:center}.template{border:1px solid var(--line);border-radius:10px;padding:7px;text-align:left;background:#202638;min-height:78px}.template .thumb{height:42px;border-radius:5px;margin-bottom:6px;background:linear-gradient(135deg,#8b7cff,#ff9eae)}.template:nth-child(2) .thumb{background:linear-gradient(135deg,#101828,#4bd3b0)}.template:nth-child(3) .thumb{background:linear-gradient(135deg,#f9d976,#f39f86)}.template:nth-child(4) .thumb{background:linear-gradient(135deg,#5b8def,#b6d8ff)}.layers{display:flex;flex-direction:column;gap:5px}.layer{padding:8px;border:1px solid var(--line);border-radius:8px;background:#202638;display:flex;gap:7px;align-items:center;justify-content:space-between}.layer.selected{border-color:var(--accent);background:#302c50}.layer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layer button{padding:4px 7px}.status{padding:8px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}.tabs button{font-size:11px;padding:7px}.notice{background:#252b3a;border:1px solid #3a4359;border-radius:9px;padding:9px;font-size:11px;line-height:1.5;color:#c3cce0}.hidden{display:none!important}.filelabel{display:block;text-align:center;border:1px dashed #59647c;padding:12px;border-radius:9px;cursor:pointer;color:#d7dafa}.filelabel input{display:none}.divider{height:1px;background:var(--line);margin:12px 0}
-@media(max-width:900px){.workspace{grid-template-columns:210px minmax(0,1fr)}aside.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stage{min-height:420px}}
-@media(max-width:620px){.top{flex-wrap:wrap}.workspace{display:flex;flex-direction:column}.stageWrap{order:1;min-height:430px}.stage{min-height:360px;padding:12px}aside.left{order:2;border-right:0;border-top:1px solid var(--line)}aside.right{order:3;display:block;border-top:1px solid var(--line)}.toolbar{position:sticky;top:58px;z-index:5}.top button{padding:7px 9px}.brand{font-size:14px}}
-
-.v2panel{background:#202638;border:1px solid #414b65;border-radius:10px;padding:10px;margin-top:10px}
-.v2panel h4{margin:0 0 9px;font-size:12px;color:#d8dcff}
-.layer-tools{display:flex;gap:4px}.layer-tools button{padding:3px 6px;font-size:11px}
-.brush-cursor{outline:2px solid #8b7cff}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11131d">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238b7cff'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='58' fill='white'%3EP%3C/text%3E%3C/svg%3E">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pixel Studio — Simple Offline</title>
+<style>
+:root{color-scheme:dark;--bg:#11131d;--panel:#1b1e2b;--line:#34394b;--muted:#aeb4c7;--accent:#8c79ff;--good:#67d9ba}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5fb;font:15px system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:3;background:#151824ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--good);border:1px solid #3c746b;border-radius:30px;padding:5px 8px}
+main{max-width:850px;margin:auto;padding:16px;display:grid;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}
+h2{font-size:17px;margin:0 0 12px}p,.hint{color:var(--muted);font-size:13px;line-height:1.5}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+button,.filebtn{border:0;border-radius:11px;padding:12px 14px;background:#2b3041;color:white;font-weight:700;font-size:14px;min-height:44px;cursor:pointer}
+button.primary{background:var(--accent);color:white}button:disabled{opacity:.45}
+input,select{width:100%;background:#111521;color:white;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px;min-height:44px}
+input[type=range]{padding:0;min-height:28px;accent-color:var(--accent)}input[type=file]{display:none}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+.preview{background-color:#262a38;background-image:linear-gradient(45deg,#34394a 25%,transparent 25%),linear-gradient(-45deg,#34394a 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#34394a 75%),linear-gradient(-45deg,transparent 75%,#34394a 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border-radius:12px;overflow:auto;min-height:180px;display:grid;place-items:center;padding:8px}
+canvas{max-width:100%;height:auto;display:block;touch-action:pan-y}
+.status{background:#121622;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--good);font-size:13px;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inline{display:flex;gap:10px;align-items:center}.inline>*{flex:1}
+small{color:var(--muted)}.hidden{display:none!important}
+@media(max-width:440px){main{padding:10px}.card{padding:12px}.tag{display:none}}
+</style>
 </head>
 <body>
-<div class="app">
-<header class="top">
- <div class="brand">PIXEL <span>STUDIO</span></div><span class="pill">● OFFLINE MODE • V6 + AI</span>
- <div class="spacer"></div>
- <button id="newBtn">＋ Baru</button><button id="undoBtn">↶</button><button id="redoBtn">↷</button><button class="primary" id="exportBtn">Ekspor</button>
-</header>
-<div class="workspace">
-<aside class="left">
- <div class="section"><h3>Tambah elemen</h3>
-  <button class="toolbtn" id="addText"><b>T</b> Tambah tulisan</button>
-  <button class="toolbtn" id="addImage"><b>▧</b> Upload gambar</button><input id="imageInput" type="file" accept="image/*" multiple hidden>
-  <button class="toolbtn" id="addShape"><b>◇</b> Bentuk / shape</button>
-  <button class="toolbtn" id="addBg"><b>▤</b> Upload background</button><input id="bgInput" type="file" accept="image/*" hidden>
- </div>
- <div class="section"><h3>Template cepat</h3><div class="grid2">
-  <button class="template" data-template="social"><div class="thumb"></div><span>Social post</span></button>
-  <button class="template" data-template="minimal"><div class="thumb"></div><span>Minimal</span></button>
-  <button class="template" data-template="sale"><div class="thumb"></div><span>Promo sale</span></button>
-  <button class="template" data-template="story"><div class="thumb"></div><span>Story 9:16</span></button>
- </div></div>
- <div class="section"><h3>Ukuran kanvas</h3>
-  <div class="grid2"><div class="field"><label>Lebar (px)</label><input id="docW" type="number" min="1" max="12000" value="1080"></div><div class="field"><label>Tinggi (px)</label><input id="docH" type="number" min="1" max="12000" value="1080"></div></div>
-  <div class="grid2"><button id="applySize" class="primary">Terapkan ukuran</button><button id="fitBtn">Pas layar</button></div>
-  <div class="field" style="margin-top:9px"><label>Background kanvas</label><div class="grid2"><input type="color" id="bgColor" value="#ffffff"><select id="bgMode"><option value="solid">Warna solid</option><option value="transparent">Transparan</option></select></div></div>
- </div>
- <div class="section"><h3>Layer</h3><div id="layers" class="layers"><div class="muted">Belum ada elemen.</div></div></div>
-</aside>
-<main class="stageWrap">
- <div class="toolbar">
-  <button id="selectTool" class="active">↖ Pilih</button><button id="deleteBtn">Hapus</button><button id="frontBtn">Ke depan</button><button id="backBtn">Ke belakang</button><button id="duplicateBtn">Duplikat</button><button id="resetView">Reset tampilan</button>
- </div>
- <div class="stage" id="stage"><div class="board" id="board"><canvas id="canvas" width="1080" height="1080"></canvas></div></div>
- <div class="status"><span id="status">Siap • Semua proses lokal di perangkat</span><span id="zoomLabel">100%</span></div>
+<header><div class="brand">PIXEL <span>STUDIO</span></div><div class="tag">OFFLINE • SIMPLE</div><button id="newImage">＋ Gambar</button></header>
+<main>
+<section class="card">
+<h2>Gambar</h2>
+<div class="row"><label class="filebtn" for="file" style="text-align:center;margin:0">Pilih gambar dari HP</label><input id="file" type="file" accept="image/*"><button id="reset">Kembalikan asli</button></div>
+<p>Gambar diproses langsung di perangkat. Tidak ada foto yang dikirim ke server.</p>
+<div class="preview"><canvas id="view" width="1" height="1"></canvas></div>
+<div class="status" id="status" role="status" aria-live="polite">Pilih gambar untuk mulai.</div>
+</section>
+<section class="card">
+<h2>1. Hapus background berdasarkan warna</h2>
+<p>Tekan “Pilih warna dari gambar”, lalu sentuh warna latar pada gambar. Fitur ini menghapus area warna serupa yang saling terhubung dengan titik pilihan.</p>
+<div class="row"><button id="pick" class="primary" disabled>Pilih warna dari gambar</button><button id="remove" disabled>Hapus background</button></div>
+<label for="tolerance">Toleransi warna: <b id="tolText">38</b></label><input id="tolerance" type="range" min="5" max="150" value="38">
+<div class="hint" id="sampleText">Belum ada warna yang dipilih.</div>
+</section>
+<section class="card">
+<h2>2. Ubah ukuran / Upscale</h2>
+<p>Atur ukuran dalam piksel. Upscale adalah pembesaran dengan interpolasi browser berkualitas tinggi, bukan AI.</p>
+<div class="grid2"><div><label for="width">Lebar (px)</label><input id="width" type="number" min="1" max="12000" value="1080"></div><div><label for="height">Tinggi (px)</label><input id="height" type="number" min="1" max="12000" value="1080"></div></div>
+<div class="row" style="margin:10px 0"><label style="margin:0;display:flex;align-items:center;gap:8px"><input id="lock" type="checkbox" checked style="width:18px;min-height:18px"> Kunci rasio</label><button id="half">50%</button><button id="double">2× Upscale</button></div>
+<button id="resize" class="primary" style="width:100%" disabled>Terapkan ukuran</button>
+</section>
+<section class="card">
+<h2>3. Compress & unduh</h2>
+<label for="format">Format file</label><select id="format"><option value="image/webp">WebP — ukuran kecil</option><option value="image/jpeg">JPG — kompatibel luas</option><option value="image/png">PNG — tanpa kehilangan kualitas</option></select>
+<label for="quality">Kualitas: <b id="qualityText">82%</b></label><input id="quality" type="range" min="10" max="100" value="82">
+<button id="download" class="primary" style="width:100%" disabled>Compress & unduh gambar</button>
+<div class="hint" id="fileInfo">Ukuran file hasil akan ditampilkan setelah ekspor.</div>
+</section>
+<footer class="hint" style="text-align:center;padding:4px 0 20px">Pixel Studio Simple • Offline setelah halaman pertama dibuka • Pemrosesan lokal di browser</footer>
 </main>
-<aside class="right">
-  <div class="v2panel">
-   <h4>Efek teks V4</h4>
-   <div id="v4TextTools" class="hidden">
-    <div class="field"><label>Warna gradasi kedua</label><input id="textColor2" type="color" value="#ff6b9d"></div>
-    <div class="field"><label><input id="textGradient" type="checkbox"> Aktifkan gradasi warna</label></div>
-    <div class="field"><label>Warna cahaya (glow)</label><input id="textGlowColor" type="color" value="#8b7cff"></div>
-    <div class="field"><label><input id="textGlow" type="checkbox"> Aktifkan efek cahaya</label></div>
-    <div class="field"><label>Intensitas cahaya</label><input id="textGlowBlur" type="range" min="0" max="60" value="18"></div>
-   </div>
-   <div id="v4NoText" class="muted">Pilih layer tulisan untuk mengatur efek gradasi dan cahaya.</div>
-   <div class="divider"></div>
-   <h4>Alat desain tambahan</h4>
-   <div class="grid2"><button id="addStar">★ Bintang</button><button id="addLine">／ Garis</button></div>
-   <div class="field" style="margin-top:8px"><label>Skala ekspor</label><select id="exportScale"><option value="1">1× (ukuran asli)</option><option value="2">2× (dua kali)</option><option value="3">3× (tiga kali)</option></select></div>
-   <div class="muted">Ekspor skala 2×/3× memperbesar resolusi keluaran dengan interpolasi browser, bukan AI upscaling.</div>
-  </div>
-
-
- <div class="section" id="aiStudioPanel">
-  <h3>✦ AI Studio — Offline</h3>
-  <div class="muted">Pilih layer gambar terlebih dahulu. Model berjalan lokal di perangkat; tidak ada unggahan foto.</div>
-  <div class="divider"></div>
-  <h4>Mesin AI lokal</h4>
-  <div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--panel2)">
-   <b>Unduh mesin AI sekali saja</b>
-   <div class="muted" style="margin:5px 0 8px">Unduh runtime dan simpan di perangkat. Setelah tersimpan, mesin dapat dimuat kembali tanpa internet. Model AI tetap perlu dipilih sekali dan akan disimpan lokal.</div>
-   <button id="v6DownloadPack" type="button" class="primary" style="width:100%">Unduh & simpan mesin AI</button>
-   <button id="v6LoadSaved" type="button" style="width:100%;margin-top:6px">Muat aset AI tersimpan</button>
-   <button id="v6ClearSaved" type="button" style="width:100%;margin-top:6px">Hapus aset AI tersimpan</button>
-   <progress id="v6DownloadProgress" value="0" max="100" style="width:100%;margin-top:8px"></progress>
-   <div class="muted" id="v6DownloadText" aria-live="polite">Belum ada aset tersimpan.</div>
-  </div>
-  <details style="margin:8px 0"><summary class="muted">Pengaturan manual (opsional)</summary>
-   <div class="field"><label>ONNX Runtime Web — ort.min.js</label><input id="v6OrtFile" type="file" accept=".js"></div>
-   <div class="field"><label>WASM — ort-wasm-simd-threaded.wasm</label><input id="v6WasmFile" type="file" accept=".wasm"></div>
-  </details>
-  <button id="v6LoadRuntime" type="button" class="primary" style="width:100%">Aktifkan AI otomatis</button>
-  <div class="field"><label>Model AI Background Remover — RMBG ONNX</label><input id="v6RmbgFile" type="file" accept=".onnx"></div>
-  <div class="field"><label>Model AI Object Remover — LaMa ONNX</label><input id="v6LamaFile" type="file" accept=".onnx"></div>
-  <div class="field"><label>Model AI Upscaler — Real-ESRGAN ONNX</label><input id="v6SrFile" type="file" accept=".onnx"></div>
-  <div class="status" id="v6ModelStatus">Runtime dan model belum dimuat.</div>\n  <div class="status" id="v6ActionStatus" role="status" aria-live="polite">AI siap diperiksa. Pilih gambar dan aktifkan mesin AI.</div>
-  <div class="divider"></div>
-  <h4>AI Background Remover</h4>
-  <div class="field"><label>Ukuran input model</label><select id="v6RmbgSize"><option value="1024">1024 px</option><option value="512">512 px (lebih ringan)</option></select></div>
-  <button id="v6RunRmbg" type="button" class="primary" style="width:100%">Hapus latar dengan AI</button>
-  <div class="grid2" style="margin-top:7px"><button id="v6BgWhite">Latar putih</button><button id="v6BgGray">Latar abu-abu</button><button id="v6BgBlue">Latar biru</button><button id="v6BgTransparent">Transparan</button></div>
-  <div class="divider"></div>
-  <h4>AI Object Remover</h4>
-  <div class="muted">Coret objek pada pratinjau di bawah. Warna merah menandai area yang akan dihapus.</div>
-  <div class="field"><label>Pratinjau & mask</label><canvas id="v6AiPreview" width="320" height="240" style="width:100%;max-height:260px;object-fit:contain;background-color:#30303c;background-image:linear-gradient(45deg,#3a3a49 25%,transparent 25%),linear-gradient(-45deg,#3a3a49 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3a3a49 75%),linear-gradient(-45deg,transparent 75%,#3a3a49 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border:1px solid var(--line);border-radius:8px;touch-action:none"></canvas></div>
-  <div class="field"><label>Ukuran kuas <span id="v6BrushVal">24 px</span></label><input id="v6Brush" type="range" min="5" max="100" value="24"></div>
-  <div class="grid2"><button id="v6RefreshPreview">Muat gambar terpilih</button><button id="v6ClearMask">Bersihkan mask</button></div>
-  <button id="v6RunLama" type="button" class="primary" style="width:100%;margin-top:7px">Hapus objek dengan AI LaMa</button>
-  <div class="divider"></div>
-  <h4>AI Upscaler 4×</h4>
-  <div class="field"><label>Batas sisi input agar RAM aman</label><select id="v6SrLimit"><option value="256">256 px — ringan</option><option value="384" selected>384 px — seimbang</option><option value="512">512 px — detail</option><option value="768">768 px — perangkat kuat</option></select></div>
-  <button id="v6RunSr" type="button" class="primary" style="width:100%">Perbesar gambar dengan AI</button>
-  <div class="divider"></div>
-  <h4>AI tambahan berbasis mask</h4>
-  <div class="grid2"><button id="v6BlurBg">Blur latar</button><button id="v6Shadow">Bayangan subjek</button></div>
-  <div class="muted" style="margin-top:7px">Blur dan bayangan menggunakan mask segmentasi dari RMBG. Bukan generative fill.</div>
-  <div class="notice" style="margin-top:9px">Aset model tidak disertakan di HTML. Unduh sekali, simpan di perangkat, lalu muat file lokal. Lisensi model harus diperiksa sebelum penggunaan komersial.</div>
- </div>
-
- <div class="section">
-  <h3>Properti elemen</h3><div id="emptyProps" class="muted">Pilih elemen di kanvas atau daftar layer untuk mengatur propertinya.</div>
-  <div id="props" class="hidden">
-   <div class="field"><label>Nama layer</label><input id="objName"></div>
-   <div class="grid2"><div class="field"><label>Posisi X</label><input id="objX" type="number"></div><div class="field"><label>Posisi Y</label><input id="objY" type="number"></div></div>
-   <div class="grid2"><div class="field"><label>Lebar</label><input id="objW" type="number" min="1"></div><div class="field"><label>Tinggi</label><input id="objH" type="number" min="1"></div></div>
-   <div class="field"><label>Rotasi (derajat)</label><input id="objRot" type="number"></div>
-   <div class="field"><label>Opasitas</label><input id="objOpacity" type="range" min="0" max="1" step=".01"></div>
-   <div id="textProps" class="hidden">
-    <div class="divider"></div><div class="field"><label>Isi tulisan</label><textarea id="textValue" rows="3"></textarea></div>
-    <div class="field"><label>Jenis font</label><select id="fontFamily"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Times New Roman</option><option>Comic Sans MS</option><option>system-ui</option><option>serif</option><option>monospace</option></select></div>
-    <div class="grid2"><div class="field"><label>Ukuran font</label><input id="fontSize" type="number" min="1" max="1500"></div><div class="field"><label>Warna teks</label><input id="textColor" type="color"></div></div>
-    <div class="grid2"><div class="field"><label>Gaya</label><select id="fontWeight"><option value="400">Normal</option><option value="700">Bold</option><option value="900">Extra bold</option></select></div><div class="field"><label>Perataan</label><select id="textAlign"><option>left</option><option>center</option><option>right</option></select></div></div>
-    <div class="grid2"><div class="field"><label>Outline</label><input id="strokeColor" type="color" value="#000000"></div><div class="field"><label>Tebal outline</label><input id="strokeWidth" type="number" min="0" max="100" value="0"></div></div>
-    <div class="field"><label>Bayangan</label><input id="textShadow" type="checkbox"></div>
-   </div>
-   <div id="shapeProps" class="hidden"><div class="divider"></div><div class="grid2"><div class="field"><label>Warna isi</label><input id="shapeColor" type="color"></div><div class="field"><label>Warna garis</label><input id="shapeStroke" type="color"></div></div><div class="field"><label>Tebal garis</label><input id="shapeLine" type="number" min="0" max="100"></div></div>
-   <div id="imageProps" class="hidden"><div class="divider"></div><button id="removeBgBtn" class="primary" style="width:100%">✦ Hapus background warna</button><div class="muted" style="margin:7px 0">Klik tombol, lalu klik warna pada gambar yang ingin dibuat transparan.</div><div class="field"><label>Toleransi warna</label><input id="tolerance" type="range" min="0" max="220" value="35"><span class="small" id="tolValue">35</span></div><div class="field"><label>Penghalusan tepi</label><input id="softness" type="range" min="0" max="100" value="12"></div><div class="grid2"><button id="restoreImage">Pulihkan asli</button><button id="cropImage">Isi kanvas</button></div></div>
-   <div class="v2panel">
-    <h4>Alat lanjutan V2</h4>
-    <div class="field"><label>Mode kuas gambar</label><select id="brushMode"><option value="off">Nonaktif</option><option value="erase">Hapus manual (transparan)</option><option value="restore">Pulihkan dari gambar asli</option></select></div>
-    <div class="field"><label>Ukuran kuas: <span id="brushSizeLabel">30</span> px</label><input id="brushSize" type="range" min="1" max="300" value="30"></div>
-    <div class="field"><label>Kelembutan tepi: <span id="brushSoftLabel">35</span>%</label><input id="brushSoft" type="range" min="0" max="100" value="35"></div>
-    <div class="muted">Pilih gambar, aktifkan mode kuas, lalu usap area gambar dengan jari. Pulihkan membutuhkan gambar asli.</div>
-   </div>
-   <div class="v2panel">
-    <h4>Font tambahan lokal</h4>
-    <label class="filelabel">＋ Muat font TTF / OTF<input id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
-    <div class="muted" id="fontStatus">Font dimuat hanya di sesi browser ini.</div>
-   </div>
-  </div>
- </div>
- <div class="section"><h3>Resize & kompres gambar</h3>
-  <div class="tabs"><button class="active" data-tab="resize">Resize</button><button data-tab="compress">Kompres</button></div>
-  <div id="resizePanel">
-   <div class="field"><label>Gambar sumber</label><select id="resizeSource"><option value="selected">Gambar terpilih</option><option value="canvas">Seluruh desain</option></select></div>
-   <div class="grid2"><div class="field"><label>Lebar</label><input id="rW" type="number" value="1080"></div><div class="field"><label>Tinggi</label><input id="rH" type="number" value="1080"></div></div>
-   <div class="grid2"><div class="field"><label>Satuan</label><select id="unit"><option value="px">Pixel (px)</option><option value="cm">Centimeter (cm)</option><option value="in">Inci (inch)</option></select></div><div class="field"><label>DPI</label><input id="dpi" type="number" value="300" min="1"></div></div>
-   <label class="small"><input type="checkbox" id="lockRatio" checked> Kunci rasio gambar</label>
-   <div class="field" style="margin-top:8px"><label>Format hasil</label><select id="resizeFormat"><option value="image/png">PNG kualitas lossless</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
-   <button id="resizeExport" class="primary" style="width:100%">Resize & simpan</button>
-  </div>
-  <div id="compressPanel" class="hidden">
-   <div class="field"><label>Sumber kompres</label><select id="compressSource"><option value="canvas">Seluruh desain</option><option value="selected">Gambar terpilih</option></select></div>
-   <div class="field"><label>Target ukuran file</label><div class="grid2"><input id="targetSize" type="number" value="100" min="1"><select id="targetUnit"><option value="KB">KB</option><option value="MB">MB</option></select></div></div>
-   <div class="field"><label>Format</label><select id="compressFormat"><option value="image/webp">WebP (disarankan)</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG (lossless, target tidak dijamin)</option></select></div>
-   <div class="field"><label>Kualitas maksimum</label><input id="quality" type="range" min="10" max="100" value="88"><span class="small" id="qualityValue">88%</span></div>
-   <button id="compressBtn" class="primary" style="width:100%">Kompres & simpan</button>
-   <p class="muted">Target adalah perkiraan batas ukuran. Jika target terlalu kecil untuk detail gambar, hasil dapat kehilangan detail. PNG tidak mendukung kompresi lossy melalui pengaturan kualitas.</p>
-  </div>
- </div>
- <div class="section">
-  <h3>Studio foto V3</h3>
-  <div class="v2panel">
-   <h4>Magic Eraser • hapus area tersambung</h4>
-   <div class="field"><label>Mode magic eraser</label><select id="magicMode"><option value="off">Nonaktif</option><option value="erase">Hapus area yang dipilih</option></select></div>
-   <div class="field"><label>Toleransi warna: <span id="magicTolLabel">35</span></label><input id="magicTol" type="range" min="1" max="180" value="35"></div>
-   <div class="muted">Pilih gambar lalu aktifkan mode. Ketuk area warna yang ingin dihapus; hanya area serupa yang saling tersambung akan dihapus.</div>
-  </div>
-  <div class="v2panel">
-   <h4>Crop gambar</h4>
-   <div class="grid2"><div class="field"><label>X sumber (px)</label><input id="cropX" type="number" min="0" value="0"></div><div class="field"><label>Y sumber (px)</label><input id="cropY" type="number" min="0" value="0"></div></div>
-   <div class="grid2"><div class="field"><label>Lebar crop</label><input id="cropW" type="number" min="1" value="500"></div><div class="field"><label>Tinggi crop</label><input id="cropH" type="number" min="1" value="500"></div></div>
-   <button id="applyCrop" class="primary" style="width:100%">Terapkan crop</button>
-  </div>
-  <div class="v2panel">
-   <h4>Filter foto</h4>
-   <div class="field"><label>Kecerahan</label><input id="fBright" type="range" min="0" max="200" value="100"></div>
-   <div class="field"><label>Kontras</label><input id="fContrast" type="range" min="0" max="200" value="100"></div>
-   <div class="field"><label>Saturasi</label><input id="fSat" type="range" min="0" max="200" value="100"></div>
-   <div class="grid2"><button id="applyFilter" class="primary">Terapkan filter</button><button id="resetFilter">Reset</button></div>
-  </div>
-  <div class="v2panel">
-   <h4>Penyimpanan otomatis</h4>
-   <div class="muted" id="autosaveStatus">Memeriksa penyimpanan lokal…</div>
-   <div class="grid2" style="margin-top:8px"><button id="saveLocal">Simpan sekarang</button><button id="loadLocal">Pulihkan draft</button></div>
-  </div>
- </div>
- <div class="section"><h3>Ekspor desain</h3><div class="grid2"><button id="pngBtn">PNG</button><button id="jpgBtn">JPG</button><button id="webpBtn">WebP</button><button id="projectBtn">Simpan proyek</button></div><div class="muted" style="margin-top:7px">Proyek disimpan sebagai file JSON agar dapat dibuka kembali di aplikasi ini.</div><input type="file" id="projectInput" accept=".json,application/json" hidden><button id="openProject" style="width:100%;margin-top:7px">Buka proyek</button></div>
- <div class="notice">Privasi: gambar dan proyek diproses lokal di browser. Tidak ada unggahan otomatis. Untuk penghapusan background objek rumit seperti rambut, gunakan model AI lokal khusus; alat warna di versi ini paling efektif untuk latar warna polos.</div>
-</aside>
-</div>
-</div>
 <script>
 (()=>{
-const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d'),board=$('board');
-let W=1080,H=1080,bg='#ffffff',bgTransparent=false,objects=[],selected=null,zoom=1,drag=null,history=[],histIndex=-1,pickingBg=false;
-const clone=o=>JSON.parse(JSON.stringify(o));
-function say(s){$('status').textContent=s}
-function snapshot(){const state=JSON.stringify({W,H,bg,bgTransparent,objects});if(history[histIndex]===state)return;history=history.slice(0,histIndex+1);history.push(state);if(history.length>40)history.shift();histIndex=history.length-1;try{localStorage.setItem('pixelStudioOfflineDraftV3',JSON.stringify({W,H,bg,bgTransparent,objects:objects.map(o=>{let n={...o};delete n._img;return n})}));$('autosaveStatus').textContent='Draft otomatis tersimpan di perangkat ini.'}catch(e){if($('autosaveStatus'))$('autosaveStatus').textContent='Penyimpanan otomatis penuh. Ekspor proyek JSON sebagai cadangan.'}}
-function restoreState(s){let d=JSON.parse(s);W=d.W;H=d.H;bg=d.bg;bgTransparent=d.bgTransparent;objects=d.objects;selected=null;syncDoc();render();renderLayers();showProps()}
-function undo(){if(histIndex>0){histIndex--;restoreState(history[histIndex])}}
-function redo(){if(histIndex<history.length-1){histIndex++;restoreState(history[histIndex])}}
-function syncDoc(){canvas.width=W;canvas.height=H;$('docW').value=W;$('docH').value=H;$('bgColor').value=bg;fit()}
-function fit(){let stage=$('stage'),maxW=Math.max(180,stage.clientWidth-40),maxH=Math.max(180,stage.clientHeight-40);zoom=Math.min(maxW/W,maxH/H,1);board.style.width=(W*zoom)+'px';board.style.height=(H*zoom)+'px';$('zoomLabel').textContent=Math.round(zoom*100)+'%';render()}
-function drawObject(o,c=ctx){if(o.visible===false)return;c.save();c.globalAlpha=o.opacity??1;c.translate(o.x+o.w/2,o.y+o.h/2);c.rotate((o.rot||0)*Math.PI/180);let x=-o.w/2,y=-o.h/2;
- if(o.type==='image'&&o.data){if(!o._img){let im=new Image();im.src=o.data;o._img=im;im.onload=render}if(o._img.complete)c.drawImage(o._img,x,y,o.w,o.h)}
- else if(o.type==='text'){c.font=`${o.weight||400} ${o.fontSize||60}px "${o.font||'Arial'}"`;c.textAlign=o.align||'left';c.textBaseline='top';let lines=(o.text||'Teks').split('\n'),lh=(o.fontSize||60)*1.2,tx=o.align==='center'?0:o.align==='right'?o.w/2:-o.w/2;
- lines.forEach((line,i)=>{if(o.shadow){c.shadowColor='#0009';c.shadowBlur=8;c.shadowOffsetX=3;c.shadowOffsetY=3}if(o.strokeWidth>0){c.lineWidth=o.strokeWidth;c.strokeStyle=o.stroke||'#000';c.lineJoin='round';c.strokeText(line,tx,y+i*lh)}if(o.glow){c.shadowColor=o.glowColor||'#8b7cff';c.shadowBlur=o.glowBlur||18;c.shadowOffsetX=0;c.shadowOffsetY=0}else{c.shadowBlur=0;c.shadowOffsetX=0;c.shadowOffsetY=0}if(o.gradient){let gr=c.createLinearGradient(-o.w/2,0,o.w/2,0);gr.addColorStop(0,o.color||'#111');gr.addColorStop(1,o.color2||'#ff6b9d');c.fillStyle=gr}else{c.fillStyle=o.color||'#111'}c.fillText(line,tx,y+i*lh);c.shadowBlur=0})}
- else if(o.type==='shape'){c.fillStyle=o.color||'#8b7cff';c.strokeStyle=o.stroke||'#222';c.lineWidth=o.line||0;if(o.shape==='circle'){c.beginPath();c.ellipse(0,0,o.w/2,o.h/2,0,0,Math.PI*2);c.fill();if(o.line)c.stroke()}else if(o.shape==='triangle'){c.beginPath();c.moveTo(0,-o.h/2);c.lineTo(o.w/2,o.h/2);c.lineTo(-o.w/2,o.h/2);c.closePath();c.fill();if(o.line)c.stroke()}else if(o.shape==='star'){c.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?Math.min(o.w,o.h)*.22:Math.min(o.w,o.h)*.48,px=Math.cos(a)*r,py=Math.sin(a)*r;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();if(o.line)c.stroke()}else if(o.shape==='line'){c.beginPath();c.moveTo(-o.w/2,0);c.lineTo(o.w/2,0);c.stroke()}else{c.fillRect(x,y,o.w,o.h);if(o.line)c.strokeRect(x,y,o.w,o.h)}}
- c.restore()}
-function render(){ctx.clearRect(0,0,W,H);if(!bgTransparent){ctx.fillStyle=bg;ctx.fillRect(0,0,W,H)}objects.forEach(o=>drawObject(o));if(selected){let o=objects.find(a=>a.id===selected);if(o){ctx.save();ctx.translate(o.x+o.w/2,o.y+o.h/2);ctx.rotate((o.rot||0)*Math.PI/180);ctx.strokeStyle='#7568ff';ctx.lineWidth=Math.max(1,2/zoom);ctx.setLineDash([6/zoom,4/zoom]);ctx.strokeRect(-o.w/2,-o.h/2,o.w,o.h);ctx.setLineDash([]);ctx.fillStyle='#7568ff';let s=8/zoom;[[-o.w/2,-o.h/2],[o.w/2,-o.h/2],[-o.w/2,o.h/2],[o.w/2,o.h/2]].forEach(p=>ctx.fillRect(p[0]-s/2,p[1]-s/2,s,s));ctx.restore()}}}
-function add(o){o.id='o'+Date.now()+Math.random().toString(16).slice(2,6);objects.push(o);selected=o.id;snapshot();render();renderLayers();showProps();say('Elemen ditambahkan')}
-function addText(text='Tulis sesuatu di sini'){add({type:'text',name:'Tulisan',text,x:W*.12,y:H*.35,w:W*.75,h:H*.22,font:'Arial',fontSize:Math.round(W*.075),weight:700,color:'#171923',align:'center',opacity:1,rot:0,strokeWidth:0,stroke:'#000',shadow:false})}
-function renderLayers(){$('layers').innerHTML='';if(!objects.length){$('layers').innerHTML='<div class="muted">Belum ada elemen.</div>';return}objects.slice().reverse().forEach(o=>{let d=document.createElement('div');d.className='layer'+(o.id===selected?' selected':'');let sp=document.createElement('span');sp.textContent=(o.type==='text'?'T ':o.type==='image'?'▧ ':'◇ ')+(o.name||o.text||o.shape||o.type);let tools=document.createElement('div');tools.className='layer-tools';let vis=document.createElement('button');vis.textContent=o.visible===false?'◌':'◉';vis.title='Tampilkan/sembunyikan';vis.onclick=e=>{e.stopPropagation();o.visible=o.visible===false?true:false;snapshot();render();renderLayers()};let lock=document.createElement('button');lock.textContent=o.locked?'🔒':'🔓';lock.title='Kunci/buka layer';lock.onclick=e=>{e.stopPropagation();o.locked=!o.locked;snapshot();renderLayers()};let del=document.createElement('button');del.textContent='×';del.title='Hapus layer';del.onclick=e=>{e.stopPropagation();objects=objects.filter(x=>x.id!==o.id);if(selected===o.id)selected=null;snapshot();render();renderLayers();showProps()};tools.append(vis,lock,del);d.append(sp,tools);d.onclick=()=>{selected=o.id;render();renderLayers();showProps()};$('layers').append(d)})}
-function current(){return objects.find(o=>o.id===selected)}
-function showProps(){let o=current();$('emptyProps').classList.toggle('hidden',!!o);$('props').classList.toggle('hidden',!o);if(!o)return;$('objName').value=o.name||'';$('objX').value=Math.round(o.x);$('objY').value=Math.round(o.y);$('objW').value=Math.round(o.w);$('objH').value=Math.round(o.h);$('objRot').value=o.rot||0;$('objOpacity').value=o.opacity??1;$('textProps').classList.toggle('hidden',o.type!=='text');$('v4TextTools').classList.toggle('hidden',o.type!=='text');$('v4NoText').classList.toggle('hidden',o.type==='text');if(o.type==='text'){$('textColor2').value=o.color2||'#ff6b9d';$('textGradient').checked=!!o.gradient;$('textGlowColor').value=o.glowColor||'#8b7cff';$('textGlow').checked=!!o.glow;$('textGlowBlur').value=o.glowBlur||18}$('shapeProps').classList.toggle('hidden',o.type!=='shape');$('imageProps').classList.toggle('hidden',o.type!=='image');
- if(o.type==='text'){$('textValue').value=o.text;$('fontFamily').value=o.font;$('fontSize').value=o.fontSize;$('textColor').value=o.color;$('fontWeight').value=o.weight;$('textAlign').value=o.align;$('strokeColor').value=o.stroke||'#000000';$('strokeWidth').value=o.strokeWidth||0;$('textShadow').checked=!!o.shadow}
- if(o.type==='shape'){$('shapeColor').value=o.color;$('shapeStroke').value=o.stroke||'#222222';$('shapeLine').value=o.line||0}}
-function update(k,v){let o=current();if(!o)return;o[k]=v;if(k==='data')o._img=null;snapshot();render();renderLayers()}
-['objName','objX','objY','objW','objH','objRot','objOpacity'].forEach(id=>$(id).addEventListener('change',()=>{let map={objName:'name',objX:'x',objY:'y',objW:'w',objH:'h',objRot:'rot',objOpacity:'opacity'},v=$(id).type==='number'?Number($(id).value):$(id).value;update(map[id],v)}));
-[['textValue','text'],['fontFamily','font'],['fontSize','fontSize'],['textColor','color'],['fontWeight','weight'],['textAlign','align'],['strokeColor','stroke'],['strokeWidth','strokeWidth'],['textShadow','shadow'],['shapeColor','color'],['shapeStroke','stroke'],['shapeLine','line']].forEach(([id,k])=>$(id).addEventListener('change',()=>update(k,$(id).type==='checkbox'?$(id).checked:($(id).type==='number'?Number($(id).value):$(id).value))));
-function pointer(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
-function hit(p){for(let i=objects.length-1;i>=0;i--){let o=objects[i];if(o.visible===false)continue;if(p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h)return o}return null}
-canvas.addEventListener('pointerdown',e=>{let p=pointer(e);if(pickingBg){let o=current();if(o?.type==='image'){removeColor(o,p);pickingBg=false;$('removeBgBtn').textContent='✦ Hapus background warna';say('Warna background dihapus');}return}let o=hit(p);selected=o?.id||null;if(o){if(o.locked){say('Layer terkunci');return}drag={id:o.id,dx:p.x-o.x,dy:p.y-o.y};canvas.setPointerCapture(e.pointerId)}render();renderLayers();showProps()});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;let p=pointer(e),o=objects.find(a=>a.id===drag.id);if(o){o.x=Math.round(p.x-drag.dx);o.y=Math.round(p.y-drag.dy);render();$('objX').value=o.x;$('objY').value=o.y}});
-canvas.addEventListener('pointerup',()=>{if(drag){drag=null;snapshot();renderLayers();showProps()}});
-function removeColor(o,p){let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),w=im.naturalWidth,h=im.naturalHeight;c.width=w;c.height=h;let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);let d=x.getImageData(0,0,w,h),a=d.data,ix=Math.max(0,Math.min(w-1,Math.floor((p.x-o.x)/o.w*w))),iy=Math.max(0,Math.min(h-1,Math.floor((p.y-o.y)/o.h*h))),idx=(iy*w+ix)*4,rr=a[idx],gg=a[idx+1],bb=a[idx+2],tol=Number($('tolerance').value),soft=Number($('softness').value);for(let i=0;i<a.length;i+=4){let dist=Math.sqrt((a[i]-rr)**2+(a[i+1]-gg)**2+(a[i+2]-bb)**2);if(dist<tol)a[i+3]=0;else if(soft&&dist<tol+soft)a[i+3]=Math.round(a[i+3]*(dist-tol)/soft)}x.putImageData(d,0,0);o.original=o.original||o.data;o.data=c.toDataURL('image/png');o._img=null;snapshot();render();};im.src=o.data}
-function loadImage(file,asBg=false){if(!file)return;let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{if(asBg){add({type:'image',name:'Background upload',data:fr.result,x:0,y:0,w:W,h:H,opacity:1,rot:0});let o=current();objects.splice(objects.indexOf(o),1);objects.unshift(o);renderLayers()}else{let scale=Math.min(W*.75/im.width,H*.75/im.height,1);add({type:'image',name:file.name,data:fr.result,x:(W-im.width*scale)/2,y:(H-im.height*scale)/2,w:im.width*scale,h:im.height*scale,opacity:1,rot:0,original:fr.result})}};im.src=fr.result};fr.readAsDataURL(file)}
-$('addText').onclick=()=>addText();$('addImage').onclick=()=>$('imageInput').click();$('imageInput').onchange=e=>[...e.target.files].forEach(f=>loadImage(f));$('addBg').onclick=()=>$('bgInput').click();$('bgInput').onchange=e=>loadImage(e.target.files[0],true);
-$('addShape').onclick=()=>{let shape=prompt('Pilih bentuk: rect, circle, triangle, line','rect');if(!shape)return;if(!['rect','circle','triangle','line'].includes(shape))shape='rect';add({type:'shape',name:'Bentuk '+shape,shape,x:W*.3,y:H*.3,w:W*.35,h:H*.25,color:'#8b7cff',stroke:'#222222',line:0,opacity:1,rot:0})};
-$('removeBgBtn').onclick=()=>{pickingBg=true;$('removeBgBtn').textContent='Klik warna di gambar…';say('Pilih warna background pada gambar')};$('tolValue').textContent=$('tolerance').value;$('tolerance').oninput=e=>$('tolValue').textContent=e.target.value;$('quality').oninput=e=>$('qualityValue').textContent=e.target.value+'%';
-$('restoreImage').onclick=()=>{let o=current();if(o?.original){o.data=o.original;o._img=null;snapshot();render();say('Gambar asli dipulihkan')}};
-$('cropImage').onclick=()=>{let o=current();if(o?.type==='image'){o.x=0;o.y=0;o.w=W;o.h=H;snapshot();render();showProps()}};
-$('deleteBtn').onclick=()=>{objects=objects.filter(o=>o.id!==selected);selected=null;snapshot();render();renderLayers();showProps()};$('duplicateBtn').onclick=()=>{let o=current();if(o){let n=clone(o);delete n.id;delete n._img;n.x+=25;n.y+=25;add(n)}};$('frontBtn').onclick=()=>{let i=objects.findIndex(o=>o.id===selected);if(i>=0){let o=objects.splice(i,1)[0];objects.push(o);snapshot();render();renderLayers()}};$('backBtn').onclick=()=>{let i=objects.findIndex(o=>o.id===selected);if(i>=0){let o=objects.splice(i,1)[0];objects.unshift(o);snapshot();render();renderLayers()}};
-$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;$('fitBtn').onclick=fit;$('resetView').onclick=fit;window.addEventListener('resize',fit);
-$('applySize').onclick=()=>{let w=Number($('docW').value),h=Number($('docH').value);if(w<1||h<1||w>12000||h>12000)return alert('Ukuran harus 1–12000 px');W=w;H=h;syncDoc();snapshot();say('Ukuran kanvas diperbarui')};
-$('bgColor').oninput=e=>{bg=e.target.value;bgTransparent=false;$('bgMode').value='solid';snapshot();render()};$('bgMode').onchange=e=>{bgTransparent=e.target.value==='transparent';render();snapshot()};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('resizePanel').classList.toggle('hidden',b.dataset.tab!=='resize');$('compressPanel').classList.toggle('hidden',b.dataset.tab!=='compress')});
-function sourceCanvas(which){if(which==='selected'){let o=current();if(!o||o.type!=='image')throw Error('Pilih layer gambar terlebih dahulu.');let im=o._img;if(!im||!im.complete){im=new Image();im.src=o.data}let c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;c.getContext('2d').drawImage(im,0,0);return c}let c=document.createElement('canvas');c.width=W;c.height=H;let x=c.getContext('2d');if(!bgTransparent){x.fillStyle=bg;x.fillRect(0,0,W,H)}objects.forEach(o=>drawObject(o,x));return c}
-function saveBlob(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);say('File tersimpan: '+name)}
-function exportCanvas(c,mime='image/png',q=.92,name='pixel-studio'){c.toBlob(b=>{if(!b)return alert('Format ekspor tidak didukung browser.');saveBlob(b,name+'.'+(mime==='image/jpeg'?'jpg':mime.split('/')[1]))},mime,q)}
-$('resizeSource').onchange=()=>{try{let c=sourceCanvas($('resizeSource').value);$('rW').value=c.width;$('rH').value=c.height}catch{}};
-$('compressSource').onchange=()=>{};
-$('unit').onchange=()=>{let c;try{c=sourceCanvas($('resizeSource').value)}catch{return}let dpi=Number($('dpi').value)||300,u=$('unit').value;let factor=u==='cm'?dpi/2.54:u==='in'?dpi:1;$('rW').value=Math.round(c.width/factor*factor);$('rH').value=Math.round(c.height/factor*factor)};
-$('rW').oninput=()=>{if($('lockRatio').checked){try{let c=sourceCanvas($('resizeSource').value);$('rH').value=Math.round(Number($('rW').value)*c.height/c.width)}catch{}}};
-$('resizeExport').onclick=()=>{try{let c=sourceCanvas($('resizeSource').value),u=$('unit').value,dpi=Number($('dpi').value)||300,f=u==='cm'?dpi/2.54:u==='in'?dpi:1,w=Math.max(1,Math.round(Number($('rW').value)*f)),h=Math.max(1,Math.round(Number($('rH').value)*f));if(w>16000||h>16000)throw Error('Dimensi terlalu besar. Maksimum 16000 px.');let out=document.createElement('canvas');out.width=w;out.height=h;out.getContext('2d').drawImage(c,0,0,w,h);exportCanvas(out,$('resizeFormat').value,.92,'pixel-resize-'+w+'x'+h)}catch(e){alert(e.message)}};
-async function compress(){try{let c=sourceCanvas($('compressSource').value),mime=$('compressFormat').value,target=Number($('targetSize').value)*($('targetUnit').value==='MB'?1048576:1024),max=Number($('quality').value)/100;if(mime==='image/png'){exportCanvas(c,mime,1,'pixel-compressed-png');return}let lo=.03,hi=max,best=null;for(let i=0;i<12;i++){let q=(lo+hi)/2,b=await new Promise(res=>c.toBlob(res,mime,q));if(!b)throw Error('Format tidak didukung.');best=b;if(b.size>target)hi=q;else lo=q}if(best.size>target&&best.size>target*1.08){let scale=Math.sqrt(target/best.size)*.94,n=document.createElement('canvas');n.width=Math.max(1,Math.floor(c.width*scale));n.height=Math.max(1,Math.floor(c.height*scale));n.getContext('2d').drawImage(c,0,0,n.width,n.height);best=await new Promise(res=>n.toBlob(res,mime,lo))}saveBlob(best,'pixel-compressed.'+(mime==='image/jpeg'?'jpg':'webp'));say('Ukuran hasil: '+(best.size/1024).toFixed(1)+' KB')}catch(e){alert(e.message)}}
-$('compressBtn').onclick=compress;
-$('pngBtn').onclick=()=>{let c=sourceCanvas('canvas');exportCanvas(c,'image/png',1,'pixel-design')};$('jpgBtn').onclick=()=>{let c=sourceCanvas('canvas');exportCanvas(c,'image/jpeg',.92,'pixel-design')};$('webpBtn').onclick=()=>{let c=sourceCanvas('canvas');exportCanvas(c,'image/webp',.92,'pixel-design')};$('exportBtn').onclick=()=>$('pngBtn').click();
-$('projectBtn').onclick=()=>{let data={app:'Pixel Studio V6 Offline AI',version:6,W,H,bg,bgTransparent,objects:objects.map(o=>{let n={...o};delete n._img;return n})};saveBlob(new Blob([JSON.stringify(data)],{type:'application/json'}),'pixel-studio-project.json')};$('openProject').onclick=()=>$('projectInput').click();$('projectInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);W=d.W;H=d.H;bg=d.bg;bgTransparent=d.bgTransparent;objects=d.objects;selected=null;syncDoc();snapshot();renderLayers();showProps();say('Proyek dibuka')}catch{alert('File proyek tidak valid')}};r.readAsText(f)};
-$('newBtn').onclick=()=>{if(!confirm('Mulai desain baru? Perubahan yang belum diekspor akan hilang.'))return;objects=[];selected=null;W=1080;H=1080;bg='#ffffff';bgTransparent=false;syncDoc();snapshot();renderLayers();showProps()};
-document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{let t=b.dataset.template;objects=[];bg=t==='minimal'?'#f4f1e9':t==='sale'?'#fff0d9':t==='story'?'#10182b':'#eef2ff';W=t==='story'?1080:1080;H=t==='story'?1920:1080;syncDoc();if(t==='sale'){add({type:'shape',name:'Panel promo',shape:'rect',x:70,y:110,w:940,h:860,color:'#ff5c55',stroke:'#ff5c55',line:0,opacity:1,rot:0});addText('MEGA SALE\\nDISKON 50%');}else if(t==='minimal'){addText('LESS IS MORE');}else if(t==='story'){addText('YOUR STORY\\nSTARTS HERE');}else{addText('CREATE\\nSOMETHING GREAT');}snapshot();renderLayers();say('Template diterapkan')});
-
-// V2: brush eraser/restorer, local font loading, and robust layer metadata.
-let brushPainting=false, brushLast=null;
-function brushPoint(e){let p=pointer(e),o=current();if(!o||o.type!=='image')return null;return{x:(p.x-o.x)/o.w*(o._naturalW||o._img?.naturalWidth||1),y:(p.y-o.y)/o.h*(o._naturalH||o._img?.naturalHeight||1),obj:o}}
-function paintBrush(e){
- let q=brushPoint(e);if(!q)return;let o=q.obj,im=new Image();im.onload=()=>{
-  let c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
-  let radius=Number($('brushSize').value)/Math.max(.01,(o.w/im.naturalWidth+o.h/im.naturalHeight)/2),soft=Number($('brushSoft').value)/100;
-  let px=Math.max(1,Math.round(radius/2));let cx=q.x,cy=q.y;
-  if($('brushMode').value==='restore'&&o.original){let orig=new Image();orig.onload=()=>{let oc=document.createElement('canvas');oc.width=c.width;oc.height=c.height;let ox=oc.getContext('2d');ox.drawImage(orig,0,0);let od=ox.getImageData(0,0,oc.width,oc.height),cd=x.getImageData(0,0,c.width,c.height);for(let yy=Math.max(0,Math.floor(cy-px));yy<Math.min(c.height,Math.ceil(cy+px));yy++)for(let xx=Math.max(0,Math.floor(cx-px));xx<Math.min(c.width,Math.ceil(cx+px));xx++){let dist=Math.hypot(xx-cx,yy-cy);if(dist<=px){let k=(yy*c.width+xx)*4,blend=soft?Math.min(1,(px-dist)/(px*soft||1)):1;for(let z=0;z<4;z++)cd.data[k+z]=cd.data[k+z]*(1-blend)+od.data[k+z]*blend}}x.putImageData(cd,0,0);o.data=c.toDataURL('image/png');o._img=null;render()};orig.src=o.original;return}
-  let d=x.getImageData(0,0,c.width,c.height);for(let yy=Math.max(0,Math.floor(cy-px));yy<Math.min(c.height,Math.ceil(cy+px));yy++)for(let xx=Math.max(0,Math.floor(cx-px));xx<Math.min(c.width,Math.ceil(cx+px));xx++){let dist=Math.hypot(xx-cx,yy-cy);if(dist<=px){let k=(yy*c.width+xx)*4,blend=soft?Math.min(1,(px-dist)/(px*soft||1)):1;d.data[k+3]=Math.round(d.data[k+3]*(1-blend))}}x.putImageData(d,0,0);o.data=c.toDataURL('image/png');o._img=null;render()
- };im.src=o.data;
-}
-canvas.addEventListener('pointerdown',e=>{if($('brushMode')?.value==='off')return;let o=current();if(!o||o.type!=='image'){say('Pilih layer gambar terlebih dahulu');return}if(o.locked){say('Layer terkunci');return}brushPainting=true;canvas.setPointerCapture(e.pointerId);paintBrush(e)});
-canvas.addEventListener('pointermove',e=>{if(brushPainting)paintBrush(e)});
-canvas.addEventListener('pointerup',()=>{if(brushPainting){brushPainting=false;snapshot();renderLayers();say('Edit kuas diterapkan')}});
-canvas.addEventListener('pointercancel',()=>{brushPainting=false});
-$('brushSize').oninput=e=>$('brushSizeLabel').textContent=e.target.value;
-$('brushSoft').oninput=e=>$('brushSoftLabel').textContent=e.target.value;
-$('fontUpload').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let family='LocalFont_'+f.name.replace(/[^a-z0-9]/gi,'_'),url=URL.createObjectURL(f),face=new FontFace(family,`url(${url})`);await face.load();document.fonts.add(face);let opt=document.createElement('option');opt.value=family;opt.textContent=f.name+' (lokal)';$('fontFamily').append(opt);$('fontFamily').value=family;$('fontStatus').textContent='Font siap digunakan: '+f.name;if(current()?.type==='text')update('font',family)}catch(err){alert('Font gagal dimuat di browser ini.')}}; 
-
-
-// V3 Magic Eraser: flood-fill only the connected region similar to the sampled pixel.
-$('magicTol').oninput=e=>$('magicTolLabel').textContent=e.target.value;
-canvas.addEventListener('pointerdown',e=>{
- if($('magicMode')?.value!=='erase')return;
- let o=current();if(!o||o.type!=='image'){say('Pilih layer gambar dahulu');return}
- if(o.locked){say('Layer terkunci');return}
- let p=pointer(e),im=new Image();im.onload=()=>{
-  let w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;
-  let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);
-  let d=x.getImageData(0,0,w,h),a=d.data,sx=Math.max(0,Math.min(w-1,Math.floor((p.x-o.x)/o.w*w))),sy=Math.max(0,Math.min(h-1,Math.floor((p.y-o.y)/o.h*h)));
-  let si=(sy*w+sx)*4,r=a[si],g=a[si+1],b=a[si+2],tol=Number($('magicTol').value),seen=new Uint8Array(w*h),stack=[sy*w+sx],count=0;
-  while(stack.length&&count<Math.min(w*h,5000000)){let k=stack.pop();if(k<0||k>=w*h||seen[k])continue;seen[k]=1;let q=k*4,dist=Math.hypot(a[q]-r,a[q+1]-g,a[q+2]-b);if(dist>tol)continue;a[q+3]=0;count++;let xx=k%w,yy=(k/w)|0;if(xx>0)stack.push(k-1);if(xx<w-1)stack.push(k+1);if(yy>0)stack.push(k-w);if(yy<h-1)stack.push(k+w)}
-  x.putImageData(d,0,0);o.original=o.original||o.data;o.data=c.toDataURL('image/png');o._img=null;snapshot();render();say('Magic Eraser: '+count.toLocaleString()+' piksel dihapus');
- };im.src=o.data;
-});
-$('applyCrop').onclick=()=>{let o=current();if(!o||o.type!=='image')return alert('Pilih layer gambar terlebih dahulu.');let im=new Image();im.onload=()=>{let x=Math.max(0,Math.min(im.naturalWidth-1,Number($('cropX').value)||0)),y=Math.max(0,Math.min(im.naturalHeight-1,Number($('cropY').value)||0)),w=Math.max(1,Math.min(im.naturalWidth-x,Number($('cropW').value)||1)),h=Math.max(1,Math.min(im.naturalHeight-y,Number($('cropH').value)||1)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);o.data=c.toDataURL('image/png');o._img=null;o.w=w;o.h=h;snapshot();render();renderLayers();showProps();say('Crop diterapkan')};im.src=o.data};
-$('applyFilter').onclick=()=>{let o=current();if(!o||o.type!=='image')return alert('Pilih layer gambar terlebih dahulu.');let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;let x=c.getContext('2d',{willReadFrequently:true});x.filter=`brightness(${$('fBright').value}%) contrast(${$('fContrast').value}%) saturate(${$('fSat').value}%)`;x.drawImage(im,0,0);x.filter='none';o.original=o.original||o.data;o.data=c.toDataURL('image/png');o._img=null;snapshot();render();say('Filter foto diterapkan')};im.src=o.data};
-$('resetFilter').onclick=()=>{['fBright','fContrast','fSat'].forEach(id=>$(id).value=100);let o=current();if(o?.type==='image'&&o.original){o.data=o.original;o._img=null;snapshot();render();say('Gambar asli dipulihkan')}};
-$('saveLocal').onclick=()=>{try{let d={W,H,bg,bgTransparent,objects:objects.map(o=>{let n={...o};delete n._img;return n})};localStorage.setItem('pixelStudioOfflineDraftV3',JSON.stringify(d));$('autosaveStatus').textContent='Draft tersimpan di perangkat ini.';say('Draft lokal tersimpan')}catch(e){alert('Penyimpanan penuh. Gunakan Simpan proyek untuk membuat cadangan JSON.')}};
-$('loadLocal').onclick=()=>{try{let raw=localStorage.getItem('pixelStudioOfflineDraftV3');if(!raw)return alert('Belum ada draft tersimpan.');let d=JSON.parse(raw);W=d.W;H=d.H;bg=d.bg;bgTransparent=d.bgTransparent;objects=d.objects;selected=null;syncDoc();snapshot();renderLayers();showProps();say('Draft lokal dipulihkan')}catch(e){alert('Draft tidak dapat dibuka.')}};
-
-
-// V4: text gradients/glow, extra vector shapes and export scaling.
-[['textColor2','color2'],['textGradient','gradient'],['textGlowColor','glowColor'],['textGlow','glow'],['textGlowBlur','glowBlur']].forEach(([id,key])=>{
- const el=$(id); if(el) el.addEventListener('change',()=>{let o=current();if(!o||o.type!=='text')return;let val=el.type==='checkbox'?el.checked:(el.type==='range'||el.type==='number'?Number(el.value):el.value);update(key,val)});
-});
-$('addStar').onclick=()=>add({type:'shape',name:'Bintang',shape:'star',x:W*.32,y:H*.28,w:W*.36,h:H*.36,color:'#ffcc4d',stroke:'#9b6b00',line:2,opacity:1,rot:0});
-$('addLine').onclick=()=>add({type:'shape',name:'Garis',shape:'line',x:W*.2,y:H*.48,w:W*.6,h:12,color:'#8b7cff',stroke:'#8b7cff',line:8,opacity:1,rot:0});
-const oldSourceCanvas=sourceCanvas;
-sourceCanvas=function(mode){
- let base=oldSourceCanvas(mode),scale=Number($('exportScale')?.value||1);
- if(scale===1)return base;
- let out=document.createElement('canvas');out.width=base.width*scale;out.height=base.height*scale;
- let cx=out.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(base,0,0,out.width,out.height);return out;
-};
-
-
-// V6 OFFLINE AI ENGINE — local ONNX Runtime Web + local ONNX model files.
-let v6Ort=null, v6Sessions={rmbg:null,lama:null,sr:null}, v6Mask=null, v6AiBase=null, v6AiAlpha=null, v6AiDrawing=false, v6AiMaskCanvas=null;
-const v6SetStatus=t=>{let msg='AI Studio: '+t;try{say(msg)}catch(e){}let el=document.getElementById('v6ActionStatus');if(el)el.textContent=msg;};
-window.addEventListener('error',e=>{let m='JavaScript error: '+(e.message||'tidak diketahui')+' ('+(e.filename||'')+':'+(e.lineno||0)+')';let el=document.getElementById('v6ActionStatus');if(el)el.textContent=m;try{say('AI Studio: '+m)}catch{}});
-window.addEventListener('unhandledrejection',e=>{let m='AI gagal: '+(e.reason?.message||String(e.reason||'Promise ditolak'));let el=document.getElementById('v6ActionStatus');if(el)el.textContent=m;try{say('AI Studio: '+m)}catch{}});
-function v6SelectedImage(){let o=current();if(!o||o.type!=='image')throw Error('Pilih layer gambar terlebih dahulu.');if(o.locked)throw Error('Layer gambar sedang terkunci. Buka kunci layer terlebih dahulu.');return o}
-function v6LoadImageCanvas(data){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);resolve(c)};im.onerror=()=>reject(Error('Gambar layer tidak dapat dibaca.'));im.src=data})}
-function v6SetLayerCanvas(c,label){let o=v6SelectedImage();o.original=o.original||o.data;o.data=c.toDataURL('image/png');o._img=null;snapshot();render();renderLayers();showProps();v6RefreshPreview();v6SetStatus(label+' selesai. Hasil diterapkan pada layer gambar terpilih.')}
-function v6RefreshPreview(){try{let o=v6SelectedImage();v6LoadImageCanvas(o.data).then(c=>{v6AiBase=c;let p=$('v6AiPreview'),scale=Math.min(1,700/c.width,420/c.height);p.width=Math.max(1,Math.round(c.width*scale));p.height=Math.max(1,Math.round(c.height*scale));p.getContext('2d').clearRect(0,0,p.width,p.height);p.getContext('2d').drawImage(c,0,0,p.width,p.height);v6AiMaskCanvas=document.createElement('canvas');v6AiMaskCanvas.width=c.width;v6AiMaskCanvas.height=c.height;v6Mask=null;});}catch(e){v6SetStatus(e.message)}}
-const V6_ASSET_DB='pixel-studio-ai-assets-v1';
-function v6AssetDB(){return new Promise((resolve,reject)=>{let q=indexedDB.open(V6_ASSET_DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('assets'))q.result.createObjectStore('assets')};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
-async function v6AssetPut(k,v){let db=await v6AssetDB();return new Promise((resolve,reject)=>{let tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(v,k);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
-async function v6AssetGet(k){let db=await v6AssetDB();return new Promise((resolve,reject)=>{let q=db.transaction('assets').objectStore('assets').get(k);q.onsuccess=()=>{db.close();resolve(q.result||null)};q.onerror=()=>{db.close();reject(q.error)}})}
-async function v6AssetClear(){let db=await v6AssetDB();return new Promise((resolve,reject)=>{let tx=db.transaction('assets','readwrite');tx.objectStore('assets').clear();tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
-async function v6DownloadAsset(url,key,label){let r=await fetch(url);if(!r.ok)throw Error('Unduhan '+label+' gagal (HTTP '+r.status+').');let total=Number(r.headers.get('content-length'))||0,reader=r.body?.getReader(),chunks=[],got=0;if(reader){while(true){let z=await reader.read();if(z.done)break;chunks.push(z.value);got+=z.value.length;let p=$('v6DownloadProgress');if(total&&p)p.value=Math.min(99,Math.round(got/total*100));if($('v6DownloadText'))$('v6DownloadText').textContent='Mengunduh '+label+'… '+(got/1048576).toFixed(1)+' MB'}}else chunks=[new Uint8Array(await r.arrayBuffer())];let blob=new Blob(chunks);await v6AssetPut(key,blob);return blob}
-async function v6DownloadRuntimePack(){let p=$('v6DownloadProgress'),t=$('v6DownloadText');p.value=0;t.textContent='Mengunduh runtime…';try{await v6DownloadAsset('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js','ortjs','runtime JavaScript');p.value=50;await v6DownloadAsset('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort-wasm-simd-threaded.wasm','ortwasm','mesin WASM');p.value=100;t.textContent='Runtime berhasil disimpan di perangkat. Tekan “Muat aset AI tersimpan”.';if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});}catch(e){t.textContent='Gagal: '+e.message;throw e}}
-function v6RefreshModelStatus(){if($('v6ModelStatus'))$('v6ModelStatus').textContent='Runtime: '+(v6Ort?'siap':'belum')+'\nRMBG: '+(v6Sessions.rmbg?'siap':'belum')+'\nLaMa: '+(v6Sessions.lama?'siap':'belum')+'\nReal-ESRGAN: '+(v6Sessions.sr?'siap':'belum')}
-async function v6LoadRuntime(){let jf=$('v6OrtFile').files[0]||await v6AssetGet('ortjs'),wf=$('v6WasmFile').files[0]||await v6AssetGet('ortwasm');if(!jf||!wf)throw Error('Unduh mesin AI atau pilih file ort.min.js dan WASM.');let wasm=await wf.arrayBuffer();v6Ort=await new Promise((resolve,reject)=>{let sc=document.createElement('script'),url=URL.createObjectURL(jf);sc.src=url;sc.onload=()=>{URL.revokeObjectURL(url);resolve(window.ort)};sc.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Gagal membaca ort.min.js.'))};document.head.appendChild(sc)});if(!v6Ort)throw Error('Objek ONNX Runtime tidak ditemukan.');v6Ort.env.wasm.wasmBinary=wasm;v6Ort.env.wasm.numThreads=1;v6RefreshModelStatus()}
-async function v6MakeSession(file){if(!v6Ort)throw Error('Muat mesin AI terlebih dahulu.');if(!file)throw Error('Pilih file model ONNX.');return await v6Ort.InferenceSession.create(await file.arrayBuffer(),{executionProviders:['wasm'],graphOptimizationLevel:'all'})}
-async function v6LoadModel(id,key){try{v6SetStatus('memuat model '+key+'…');let file=$(id).files[0]||await v6AssetGet('model_'+key);if(!file)throw Error('Pilih file model ONNX terlebih dahulu.');if($(id).files[0])await v6AssetPut('model_'+key,file);v6Sessions[key]=await v6MakeSession(file);v6RefreshModelStatus();v6SetStatus('model '+key+' berhasil dimuat dan disimpan lokal.')}catch(e){v6Sessions[key]=null;v6RefreshModelStatus();v6SetStatus('gagal memuat '+key+': '+e.message)}}
-async function v6LoadSavedAssets(){await v6LoadRuntime();for(let k of ['rmbg','lama','sr'])if(await v6AssetGet('model_'+k))await v6LoadModel('v6'+(k==='rmbg'?'Rmbg':k==='lama'?'Lama':'Sr')+'File',k);if($('v6DownloadText'))$('v6DownloadText').textContent='Aset tersimpan telah dimuat.'}
-function v6ResizeCanvas(src,w,h){let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,0,0,w,h);return c}
-function v6Pixels(c,w,h){let t=v6ResizeCanvas(c,w,h);return t.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data}
-function v6TensorRGB(c,w,h,center=false){let d=v6Pixels(c,w,h),a=new Float32Array(3*w*h);for(let i=0;i<w*h;i++)for(let k=0;k<3;k++){let v=d[i*4+k]/255;a[k*w*h+i]=center?v-.5:v}return new v6Ort.Tensor('float32',a,[1,3,h,w])}
-function v6TensorMask(c,w,h){let d=v6Pixels(c,w,h),a=new Float32Array(w*h);for(let i=0;i<w*h;i++)a[i]=d[i*4+3]>0||d[i*4]>0?1:0;return new v6Ort.Tensor('float32',a,[1,1,h,w])}
-function v6Dims(session){let meta=session.inputMetadata?.[session.inputNames[0]],d=meta?.dimensions;if(d&&d.length===4&&Number(d[2])>0&&Number(d[3])>0)return {w:Number(d[3]),h:Number(d[2])};return null}
-function v6DrawMaskPreview(){if(!v6AiBase)return;let p=$('v6AiPreview'),x=p.getContext('2d');x.clearRect(0,0,p.width,p.height);x.drawImage(v6AiBase,0,0,p.width,p.height);if(v6AiMaskCanvas){x.save();x.globalAlpha=.42;x.drawImage(v6AiMaskCanvas,0,0,p.width,p.height);x.restore()}}
-function v6MaskPoint(e){let p=$('v6AiPreview'),r=p.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*v6AiMaskCanvas.width,y:(e.clientY-r.top)/r.height*v6AiMaskCanvas.height}}
-function v6PaintMask(e){if(!v6AiMaskCanvas)return;let q=v6MaskPoint(e),x=v6AiMaskCanvas.getContext('2d');x.fillStyle='rgba(255,0,45,1)';x.beginPath();x.arc(q.x,q.y,Number($('v6Brush').value)/2,0,Math.PI*2);x.fill();v6DrawMaskPreview()}
-$('v6DownloadPack').onclick=async()=>{try{await v6DownloadRuntimePack()}catch(e){v6SetStatus(e.message)}};
-$('v6LoadSaved').onclick=async()=>{try{v6SetStatus('memuat aset AI tersimpan…');await v6LoadSavedAssets();v6SetStatus('Aset AI tersimpan siap digunakan.')}catch(e){v6SetStatus(e.message)}};
-$('v6ClearSaved').onclick=async()=>{if(!confirm('Hapus runtime dan semua model AI yang tersimpan di perangkat ini?'))return;try{await v6AssetClear();v6Sessions={rmbg:null,lama:null,sr:null};v6Ort=null;v6RefreshModelStatus();$('v6DownloadProgress').value=0;$('v6DownloadText').textContent='Semua aset lokal dihapus.';v6SetStatus('Aset AI lokal dihapus.')}catch(e){v6SetStatus(e.message)}};
-$('v6LoadRuntime').onclick=async()=>{try{v6SetStatus('menyiapkan mesin AI…');let a=await v6AssetGet('ortjs'),b=await v6AssetGet('ortwasm');if(!a||!b){$('v6DownloadText').textContent='Mengunduh mesin AI otomatis untuk pertama kali…';await v6DownloadRuntimePack()}await v6LoadRuntime();v6SetStatus('mesin ONNX siap. Sekarang pilih model AI yang ingin digunakan.')}catch(e){v6SetStatus('Gagal menyiapkan mesin AI: '+e.message)}};
-$('v6RmbgFile').onchange=()=>v6LoadModel('v6RmbgFile','rmbg');$('v6LamaFile').onchange=()=>v6LoadModel('v6LamaFile','lama');$('v6SrFile').onchange=()=>v6LoadModel('v6SrFile','sr');
-$('v6RunRmbg').onclick=async()=>{try{let o=v6SelectedImage();if(!v6Sessions.rmbg)throw Error('Muat model RMBG terlebih dahulu.');v6SetStatus('RMBG menganalisis gambar…');let base=await v6LoadImageCanvas(o.data),session=v6Sessions.rmbg,dims=v6Dims(session)||{w:Number($('v6RmbgSize').value),h:Number($('v6RmbgSize').value)},small=v6ResizeCanvas(base,dims.w,dims.h),feed={};feed[session.inputNames[0]]=v6TensorRGB(small,dims.w,dims.h,true);let result=await session.run(feed),t=result[session.outputNames[0]],d=t.dims,oh=d[d.length-2],ow=d[d.length-1],a=t.data,min=Infinity,max=-Infinity;for(let z of a){min=Math.min(min,z);max=Math.max(max,z)}let mask=document.createElement('canvas');mask.width=ow;mask.height=oh;let x=mask.getContext('2d'),id=x.createImageData(ow,oh);for(let i=0;i<ow*oh;i++){let v=(a[i]-min)/(max-min||1);id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=255;id.data[i*4+3]=Math.round(Math.max(0,Math.min(1,v))*255)}x.putImageData(id,0,0);v6AiAlpha=v6ResizeCanvas(mask,base.width,base.height);let out=v6ResizeCanvas(base,base.width,base.height),ox=out.getContext('2d');ox.globalCompositeOperation='destination-in';ox.drawImage(v6AiAlpha,0,0);v6SetLayerCanvas(out,'AI background remover');}catch(e){v6SetStatus('RMBG gagal: '+e.message)}};
-$('v6RefreshPreview').onclick=v6RefreshPreview;
-$('v6Brush').oninput=e=>$('v6BrushVal').textContent=e.target.value+' px';
-$('v6AiPreview').addEventListener('pointerdown',e=>{if(!v6AiBase||!v6AiMaskCanvas)return;v6AiDrawing=true;$('v6AiPreview').setPointerCapture(e.pointerId);v6PaintMask(e)});
-$('v6AiPreview').addEventListener('pointermove',e=>{if(v6AiDrawing)v6PaintMask(e)});
-$('v6AiPreview').addEventListener('pointerup',()=>v6AiDrawing=false);$('v6AiPreview').addEventListener('pointercancel',()=>v6AiDrawing=false);
-$('v6ClearMask').onclick=()=>{if(v6AiMaskCanvas){v6AiMaskCanvas.getContext('2d').clearRect(0,0,v6AiMaskCanvas.width,v6AiMaskCanvas.height);v6DrawMaskPreview()}};
-$('v6RunLama').onclick=async()=>{try{let o=v6SelectedImage();if(!v6Sessions.lama)throw Error('Muat model LaMa terlebih dahulu.');if(!v6AiMaskCanvas)throw Error('Muat pratinjau gambar terpilih.');let maskData=v6AiMaskCanvas.getContext('2d').getImageData(0,0,v6AiMaskCanvas.width,v6AiMaskCanvas.height).data,any=false;for(let i=3;i<maskData.length;i+=4)if(maskData[i]>0){any=true;break}if(!any)throw Error('Coret area objek pada pratinjau terlebih dahulu.');v6SetStatus('LaMa menghapus objek…');let base=await v6LoadImageCanvas(o.data),im=v6ResizeCanvas(base,512,512),mk=v6ResizeCanvas(v6AiMaskCanvas,512,512),ss=v6Sessions.lama,feeds={},names=ss.inputNames;let imageName=names.find(n=>/image|img|input/i.test(n))||names[0],maskName=names.find(n=>/mask/i.test(n))||names[1];if(!maskName)throw Error('Model LaMa harus memiliki input gambar dan mask.');feeds[imageName]=v6TensorRGB(im,512,512,false);feeds[maskName]=v6TensorMask(mk,512,512);let res=await ss.run(feeds),t=res[ss.outputNames[0]],a=t.data,d=t.dims,h=d[d.length-2],w=d[d.length-1],c=document.createElement('canvas');c.width=w;c.height=h;let cx=c.getContext('2d'),id=cx.createImageData(w,h),plane=w*h;for(let i=0;i<plane;i++){id.data[i*4]=Math.round(Math.max(0,Math.min(1,a[i]))*255);id.data[i*4+1]=Math.round(Math.max(0,Math.min(1,a[plane+i]))*255);id.data[i*4+2]=Math.round(Math.max(0,Math.min(1,a[2*plane+i]))*255);id.data[i*4+3]=255}cx.putImageData(id,0,0);let fill=v6ResizeCanvas(c,base.width,base.height),out=v6ResizeCanvas(base,base.width,base.height),ox=out.getContext('2d'),od=ox.getImageData(0,0,out.width,out.height),fd=v6Pixels(fill,out.width,out.height),md=v6Pixels(v6AiMaskCanvas,out.width,out.height);for(let i=0;i<out.width*out.height;i++)if(md[i*4+3]>0||md[i*4]>0)od.data.set(fd.subarray(i*4,i*4+4),i*4);ox.putImageData(od,0,0);v6SetLayerCanvas(out,'AI object remover');}catch(e){v6SetStatus('LaMa gagal: '+e.message)}};
-$('v6RunSr').onclick=async()=>{try{let o=v6SelectedImage();if(!v6Sessions.sr)throw Error('Muat model Real-ESRGAN terlebih dahulu.');v6SetStatus('Real-ESRGAN meningkatkan resolusi…');let base=await v6LoadImageCanvas(o.data),limit=Number($('v6SrLimit').value),scale=Math.min(1,limit/Math.max(base.width,base.height)),w=Math.max(16,Math.round(base.width*scale)),h=Math.max(16,Math.round(base.height*scale)),small=v6ResizeCanvas(base,w,h),ss=v6Sessions.sr,feed={};feed[ss.inputNames[0]]=v6TensorRGB(small,w,h,false);let res=await ss.run(feed),t=res[ss.outputNames[0]],d=t.dims,a=t.data,oh=d[d.length-2],ow=d[d.length-1],plane=ow*oh,c=document.createElement('canvas');c.width=ow;c.height=oh;let x=c.getContext('2d'),id=x.createImageData(ow,oh);for(let i=0;i<plane;i++){id.data[i*4]=Math.round(Math.max(0,Math.min(1,a[i]))*255);id.data[i*4+1]=Math.round(Math.max(0,Math.min(1,a[plane+i]))*255);id.data[i*4+2]=Math.round(Math.max(0,Math.min(1,a[2*plane+i]))*255);id.data[i*4+3]=255}x.putImageData(id,0,0);v6SetLayerCanvas(c,'AI upscaler 4× ('+ow+' × '+oh+')')}catch(e){v6SetStatus('Upscaler gagal: '+e.message)}};
-function v6ComposeBg(mode){try{let o=v6SelectedImage();if(!v6AiAlpha)throw Error('Jalankan RMBG terlebih dahulu untuk menghasilkan mask.');v6LoadImageCanvas(o.data).then(base=>{let out=document.createElement('canvas');out.width=base.width;out.height=base.height;let x=out.getContext('2d');if(mode==='blur'){x.filter='blur(16px)';x.drawImage(base,0,0);x.filter='none'}else if(mode==='white'||mode==='gray'||mode==='blue'){x.fillStyle=mode==='white'?'#ffffff':mode==='gray'?'#d8d8dc':'#2687d8';x.fillRect(0,0,out.width,out.height)}if(mode==='shadow'){x.save();x.shadowColor='rgba(0,0,0,.48)';x.shadowBlur=22;x.shadowOffsetY=9;x.drawImage(v6AiAlpha,0,0);x.restore()}let subject=v6ResizeCanvas(base,base.width,base.height),sx=subject.getContext('2d');sx.globalCompositeOperation='destination-in';sx.drawImage(v6AiAlpha,0,0);x.drawImage(subject,0,0);v6SetLayerCanvas(out,'Komposisi latar '+mode)})}catch(e){v6SetStatus(e.message)}}
-$('v6BgWhite').onclick=()=>v6ComposeBg('white');$('v6BgGray').onclick=()=>v6ComposeBg('gray');$('v6BgBlue').onclick=()=>v6ComposeBg('blue');$('v6BgTransparent').onclick=()=>{try{let o=v6SelectedImage();if(!v6AiAlpha)throw Error('Jalankan RMBG terlebih dahulu.');v6LoadImageCanvas(o.data).then(base=>{let x=base.getContext('2d');x.globalCompositeOperation='destination-in';x.drawImage(v6AiAlpha,0,0);v6SetLayerCanvas(base,'Latar transparan')})}catch(e){v6SetStatus(e.message)}};
-$('v6BlurBg').onclick=()=>v6ComposeBg('blur');$('v6Shadow').onclick=()=>v6ComposeBg('shadow');
-const v6OldShowProps=showProps;
-showProps=function(){v6OldShowProps();try{let o=current();if(o?.type==='image')v6RefreshPreview()}catch{}};
-v6RefreshModelStatus();
-window.__pixelStudioAIReady=true;
-v6SetStatus('panel AI aktif. Jika tombol gagal, pesan kesalahan akan tampil di sini.');
-
-try{let saved=localStorage.getItem('pixelStudioOfflineDraftV3');if(saved){let d=JSON.parse(saved);if(d.objects&&d.W&&d.H){W=d.W;H=d.H;bg=d.bg||'#ffffff';bgTransparent=!!d.bgTransparent;objects=d.objects;$('autosaveStatus').textContent='Draft terakhir ditemukan di perangkat ini.'}}}catch(e){}
-snapshot();syncDoc();renderLayers();showProps();
+'use strict';
+const $=id=>document.getElementById(id);
+const view=$('view'),ctx=view.getContext('2d',{willReadFrequently:true});
+let original=null,work=null,sample=null,picking=false,ratio=1,sourceName='gambar';
+function say(t){$('status').textContent=t}
+function updateControls(){const ready=!!work;['pick','remove','resize','download','half','double'].forEach(id=>$(id).disabled=!ready);if(ready){$('width').value=work.width;$('height').value=work.height;ratio=work.width/work.height}}
+function draw(){if(!work)return;view.width=work.width;view.height=work.height;ctx.clearRect(0,0,view.width,view.height);ctx.drawImage(work,0,0);updateControls()}
+function loadFile(file){if(!file||!file.type.startsWith('image/')){say('Pilih file gambar yang valid.');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);original=c;work=c;sourceName=(file.name||'gambar').replace(/\.[^.]+$/,'');sample=null;$('sampleText').textContent='Belum ada warna yang dipilih.';draw();say('Gambar dimuat: '+c.width+' × '+c.height+' px.');URL.revokeObjectURL(url)};img.onerror=()=>{say('Gagal membuka gambar.');URL.revokeObjectURL(url)};img.src=url}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+$('newImage').onclick=()=>$('file').click();
+$('reset').onclick=()=>{if(!original)return;work=document.createElement('canvas');work.width=original.width;work.height=original.height;work.getContext('2d').drawImage(original,0,0);sample=null;draw();$('sampleText').textContent='Belum ada warna yang dipilih.';say('Gambar dikembalikan ke kondisi awal.')};
+$('tolerance').oninput=()=>$('tolText').textContent=$('tolerance').value;
+$('quality').oninput=()=>$('qualityText').textContent=$('quality').value+'%';
+$('lock').onchange=()=>{if(work)ratio=work.width/work.height};
+$('width').oninput=()=>{if($('lock').checked&&work){const w=Math.max(1,Number($('width').value)||1);$('height').value=Math.round(w/ratio)}};
+$('height').oninput=()=>{if($('lock').checked&&work){const h=Math.max(1,Number($('height').value)||1);$('width').value=Math.round(h*ratio)}};
+$('half').onclick=()=>setDims(.5);$('double').onclick=()=>setDims(2);
+function setDims(k){if(!work)return;$('width').value=Math.max(1,Math.round(work.width*k));$('height').value=Math.max(1,Math.round(work.height*k))}
+$('resize').onclick=()=>{try{const w=Number($('width').value),h=Number($('height').value);if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>12000||h>12000)throw Error('Ukuran harus 1–12000 piksel.');const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(work,0,0,w,h);work=c;draw();say('Ukuran berhasil diterapkan: '+w+' × '+h+' px.')}catch(e){say(e.message)}};
+$('pick').onclick=()=>{if(!work)return;picking=true;$('pick').textContent='Sentuh warna latar pada gambar…';say('Sekarang sentuh warna background pada gambar.')};
+view.addEventListener('click',e=>{if(!picking||!work)return;const r=view.getBoundingClientRect(),x=Math.max(0,Math.min(work.width-1,Math.floor((e.clientX-r.left)*work.width/r.width))),y=Math.max(0,Math.min(work.height-1,Math.floor((e.clientY-r.top)*work.height/r.height)));const p=ctx.getImageData(x,y,1,1).data;sample=[p[0],p[1],p[2]];picking=false;$('pick').textContent='Pilih warna dari gambar';$('sampleText').textContent='Warna terpilih: RGB('+sample.join(', ')+')';say('Warna background dipilih. Tekan Hapus background.')});
+$('remove').onclick=()=>{try{if(!work)throw Error('Pilih gambar terlebih dahulu.');if(!sample)throw Error('Pilih warna background dari gambar terlebih dahulu.');const w=work.width,h=work.height,n=w*h;if(n>24000000)throw Error('Gambar terlalu besar untuk proses hapus background di HP. Kecilkan ukuran terlebih dahulu.');const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(work,0,0);const im=x.getImageData(0,0,w,h),d=im.data,seen=new Uint8Array(n),stack=new Int32Array(n);let top=0,removed=0;const tol=Number($('tolerance').value),limit=tol*tol*3;function add(i){if(i<0||i>=n||seen[i])return;const p=i*4,dr=d[p]-sample[0],dg=d[p+1]-sample[1],db=d[p+2]-sample[2];if(dr*dr+dg*dg+db*db<=limit){seen[i]=1;stack[top++]=i}}const sx=Math.round(0);let seed=-1;for(let i=0;i<n;i++){const p=i*4;if(d[p]===sample[0]&&d[p+1]===sample[1]&&d[p+2]===sample[2]){seed=i;break}}if(seed<0)throw Error('Warna pilihan tidak ditemukan. Pilih ulang.');add(seed);while(top){const i=stack[--top],p=i*4;d[p+3]=0;removed++;const col=i%w;if(col>0)add(i-1);if(col<w-1)add(i+1);if(i>=w)add(i-w);if(i<n-w)add(i+w)}x.putImageData(im,0,0);work=c;draw();say('Background selesai dihapus pada '+removed.toLocaleString('id-ID')+' piksel.')}catch(e){say(e.message)}};
+$('download').onclick=()=>{if(!work)return;const type=$('format').value,q=Number($('quality').value)/100;work.toBlob(blob=>{if(!blob){say('Browser gagal membuat file. Coba format PNG.');return}const ext=type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp',url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=sourceName+'-pixel-studio.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$('fileInfo').textContent='Hasil: '+(blob.size/1024).toFixed(1)+' KB • '+work.width+' × '+work.height+' px • '+ext.toUpperCase();say('File berhasil dibuat. Ukuran '+(blob.size/1024).toFixed(1)+' KB.')},type,type==='image/png'?undefined:q)};
 })();
-</script>
-<script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
 </script>
 </body></html>
