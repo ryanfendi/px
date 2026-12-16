@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixel-studio-color-pick-v8";
+const CACHE_NAME = "pixel-studio-color-pick-v9";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./upng.js", "./uzip.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
